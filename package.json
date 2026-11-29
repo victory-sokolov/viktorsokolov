@@ -66,8 +66,7 @@
         "remark-html": "^16.0.1",
         "sharp": "^0.35.6",
         "tailwindcss": "4.3.5",
-        "twitter-api-v2": "^1.31.0",
-        "xml2json": "0.12.0"
+        "twitter-api-v2": "^1.31.0"
     },
     "devDependencies": {
         "@antfu/eslint-config": "10.0.0",
@@ -79,7 +78,7 @@
         "@types/next-pwa": "^5.6.9",
         "@types/node": "^26.6.11",
         "@types/react": "^19.3.3",
-        "@types/xml2json": "^0.11.6",
+        "@types/xml2js": "^0.4.14",
         "@typescript-eslint/eslint-plugin": "^8.74.0",
         "@typescript-eslint/parser": "^8.74.0",
         "commitizen": "^4.3.2",
