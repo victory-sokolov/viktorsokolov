@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { usePathname } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 const Nav = dynamic(() =>
@@ -11,16 +10,7 @@ const Nav = dynamic(() =>
     ).then(module => module.default),
 );
 
-const Hero = dynamic(() =>
-    import(
-        /* webpackChunkName: 'Hero' */
-        "@/components/Hero"
-    ).then(module => module.default),
-);
-
 export const Header: React.FC = () => {
-    const pathname = usePathname();
-    const isRootUrl = pathname === "/";
     const [sticky, setSticky] = useState({ isSticky: false, offset: 0 });
     const headerRef = useRef<HTMLElement>(null);
     const sentinelRef = useRef<HTMLDivElement>(null);
@@ -76,11 +66,6 @@ export const Header: React.FC = () => {
                     <Nav aria-label="Navigation" isSticky={sticky.isSticky} />
                 </div>
             </header>
-            {isRootUrl && (
-                <div className="page-shell">
-                    <Hero />
-                </div>
-            )}
         </div>
     );
 };

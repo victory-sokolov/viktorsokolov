@@ -60,7 +60,7 @@ export const metadata: Metadata = {
         images: config.ogImage,
     },
     referrer: "origin",
-    manifest: "manifest.json",
+    manifest: "/manifest.json",
     robots: {
         index: true,
         follow: true,

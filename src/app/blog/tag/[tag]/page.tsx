@@ -53,11 +53,11 @@ export default async function TagPage({ params }: TagPageProps) {
                         {tagLabel}
                     </Balancer>
                 </h1>
-                <h4 className="text-xl md:text-2xl">
+                <h2 className="text-xl md:text-2xl">
                     {articleCount}
                     {" "}
                     {articleLabel}
-                </h4>
+                </h2>
                 <TagList tags={[tagLabel]} linkBase={undefined} className="mt-3" />
             </div>
 

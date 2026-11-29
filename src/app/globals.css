@@ -314,6 +314,8 @@ pre {
 
 a.mdx-link {
   color: rgb(var(--color-secondary));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 a.mdx-link:hover {

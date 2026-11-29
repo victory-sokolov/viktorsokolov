@@ -51,7 +51,7 @@ export const Code: React.FC<{ children: CodeBlockElement }> = ({ children }) => 
                                     )}
                         </div>
                     </div>
-                    <pre style={style}>
+                    <pre style={style} tabIndex={0} aria-label={`${language} code example`}>
                         <code className={className}>
                             {tokens.map((line, i) => (
                                 <div key={i} {...getLineProps({ line })} className="table-row">
