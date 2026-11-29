@@ -25,12 +25,13 @@ const Tips = async () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Twitter account"
-                        className="text-[rgb(var(--color-secondary))] hover:underline"
+                        className="text-[rgb(var(--color-secondary))] underline underline-offset-4"
                     >
                         Twitter account
                     </a>
                 </p>
             </div>
+            <h2 className="mb-8 text-2xl font-semibold">Recent tips</h2>
             <div className="post-list">
                 {tips.map((tip: TipFrontmatter) => (
                     <PostItem key={tip.slug} post={tip} type="tips" />

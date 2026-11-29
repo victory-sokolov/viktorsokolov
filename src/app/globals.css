@@ -257,7 +257,7 @@ code {
 code:not(:has(pre, span, div)) {
   display: inline;
   color: rgb(var(--color-code));
-  background-color: rgb(var(--color-code-bg), 0.6);
+  background-color: rgb(var(--color-code-bg) / 60%);
   border: 1px solid rgb(var(--color-secondary));
   border-radius: 5px;
   line-height: 3.8rem;
@@ -314,6 +314,8 @@ pre {
 
 a.mdx-link {
   color: rgb(var(--color-secondary));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 a.mdx-link:hover {

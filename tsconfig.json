@@ -8,7 +8,6 @@
             "dom.iterable",
             "esnext"
         ],
-        "baseUrl": ".",
         "rootDir": "./",
         "module": "esnext",
         "moduleResolution": "bundler",
@@ -53,7 +52,8 @@
     "exclude": [
         "node_modules",
         "dist",
-        "out"
+        "out",
+        "next.config.ts"
     ],
     "mdx": {
         // Enable strict type checking in MDX files.

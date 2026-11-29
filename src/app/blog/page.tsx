@@ -18,12 +18,12 @@ const Blog = async () => {
         <div className="w-full">
             <div className="section-header">
                 <h1 className="section-title mb-4">Blog Posts ↓</h1>
-                <h4 className="text-xl md:text-2xl">
+                <h2 className="text-xl md:text-2xl">
                     {posts.length}
                     {" "}
                     Article
                     {posts.length !== 1 ? "s" : ""}
-                </h4>
+                </h2>
             </div>
 
             <div className="blog-posts-list w-full">
