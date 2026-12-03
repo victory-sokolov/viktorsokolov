@@ -1,8 +1,5 @@
-"use client";
-
 import type { PostType } from "@/types/Post";
 import Link from "next/link";
-import Balancer from "react-wrap-balancer";
 
 import { PostMeta } from "./PostMeta";
 
@@ -12,9 +9,9 @@ export const PostItem = ({ post, type = "blog" }: { post: PostType; type?: "blog
     return (
         <article className="post-article mb-8 pb-8">
             <div className="flex flex-col gap-0">
-                <Link href={`/${type}/${post.slug}`} aria-label={post.title}>
-                    <h3 className="post-title text-[2.6rem] hover:text-[rgb(var(--color-secondary))] max-sm:text-3xl">
-                        <Balancer>{post.title}</Balancer>
+                <Link href={`/${type}/${post.slug}`} aria-label={post.title} prefetch={false}>
+                    <h3 className="post-title text-balance text-[2.6rem] hover:text-[rgb(var(--color-secondary))] max-sm:text-3xl">
+                        {post.title}
                     </h3>
                 </Link>
                 <PostMeta
