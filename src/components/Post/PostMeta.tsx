@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { FaRegCalendarCheck, FaRegClock } from "react-icons/fa";
 

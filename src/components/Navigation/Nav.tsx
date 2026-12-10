@@ -82,7 +82,7 @@ export const Nav: React.FC<Props> = ({ isSticky }) => {
                                     <Link
                                         key={href}
                                         href={href}
-                                        prefetch={prefetch}
+                                        prefetch={prefetch ?? false}
                                         className={`nav-link ${
                                             pathname === href
                                                 ? "nav-link-active"
