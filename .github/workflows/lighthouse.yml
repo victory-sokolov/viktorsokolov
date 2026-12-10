@@ -6,6 +6,10 @@ on:
     branches: [main, master]
     types: [opened, reopened, synchronize, labeled]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   lighthouseci:
     uses: victory-sokolov/github-actions/.github/workflows/lighthouse.yml@main
