@@ -1,6 +1,7 @@
 import { config } from "@/common/appconfig";
 import { getRecentPosts } from "@/common/posts";
 import Hero from "@/components/Hero";
+import GitHubContributions from "@/components/GitHubContributions";
 import { PostItem } from "@/components/Post/PostItem";
 import type { PostFrontmatter } from "@/types/Post";
 import type { Metadata } from "next";
@@ -17,6 +18,7 @@ export default async function Main() {
     return (
         <>
             <Hero />
+            <GitHubContributions />
             <div className="max-sm:text-center">
                 <h2 className="mb-12 text-3xl max-sm:mb-8 max-sm:text-2xl">Featured Posts</h2>
                 <div className="post-list">
