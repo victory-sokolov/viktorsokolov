@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export const ScrollIndicator = () => {
     const [progress, setProgress] = useState<number>(0);
 
-    const updateProgressIndicator = () => {
+    const updateProgressIndicator = useCallback(() => {
         const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
         // Full height
         const height =
@@ -13,7 +13,7 @@ export const ScrollIndicator = () => {
         // Percentage scrolled
         const scrolledPercentage = (winScroll / height) * 100;
         setProgress(scrolledPercentage);
-    };
+    }, []);
 
     useEffect(() => {
         const frame = requestAnimationFrame(updateProgressIndicator);
@@ -22,7 +22,7 @@ export const ScrollIndicator = () => {
             cancelAnimationFrame(frame);
             window.removeEventListener("scroll", updateProgressIndicator);
         };
-    }, []);
+    }, [updateProgressIndicator]);
 
     return (
         <div

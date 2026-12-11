@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import type { IconType } from "react-icons";
 import {
     FaFacebook,
     FaLinkedin,
@@ -16,6 +17,95 @@ import { MdArrowForwardIos, MdContentCopy } from "react-icons/md";
 import { config } from "@/common/appconfig";
 import share from "@/common/share";
 
+type ShareTarget = {
+    label: string;
+    description: string;
+    href: string;
+    Icon: IconType;
+    iconClassName: string;
+    iconWrapperClassName: string;
+    titleClassName: string;
+};
+
+function getShareTargets(url: string, title: string): ShareTarget[] {
+    return [
+        {
+            label: "X",
+            description: "Share to your feed",
+            href: share.toTwitter(url, title),
+            Icon: FaXTwitter,
+            iconClassName: "text-text-primary text-3xl",
+            iconWrapperClassName: "group-hover:bg-text-primary/20",
+            titleClassName: "group-hover:text-text-primary",
+        },
+        {
+            label: "LinkedIn",
+            description: "Share with your network",
+            href: share.toLinkedIn(url),
+            Icon: FaLinkedin,
+            iconClassName: "text-3xl text-[#0A66C2]",
+            iconWrapperClassName: "bg-blue-500/10 group-hover:bg-blue-500/20",
+            titleClassName: "group-hover:text-[#0A66C2]",
+        },
+        {
+            label: "Reddit",
+            description: "Post to a community",
+            href: share.toReddit(url, title),
+            Icon: FaRedditAlien,
+            iconClassName: "text-3xl text-[#FF4500]",
+            iconWrapperClassName: "bg-orange-500/10 group-hover:bg-orange-500/20",
+            titleClassName: "group-hover:text-[#FF4500]",
+        },
+        {
+            label: "Hacker News",
+            description: "Submit a story",
+            href: share.toHackerNews(url, title),
+            Icon: FaYCombinator,
+            iconClassName: "text-3xl text-[#FF6600]",
+            iconWrapperClassName: "bg-orange-500/10 group-hover:bg-orange-500/20",
+            titleClassName: "group-hover:text-[#FF6600]",
+        },
+        {
+            label: "Facebook",
+            description: "Share to your timeline",
+            href: share.toFacebook(url),
+            Icon: FaFacebook,
+            iconClassName: "text-3xl text-[#1877F2]",
+            iconWrapperClassName: "bg-blue-600/10 group-hover:bg-blue-600/20",
+            titleClassName: "group-hover:text-[#1877F2]",
+        },
+    ];
+}
+
+function ShareOptions({ url, title }: { url: string; title: string }) {
+    return (
+        <nav className="space-y-2">
+            {getShareTargets(url, title).map(target => (
+                <a
+                    key={target.label}
+                    href={target.href}
+                    className="share-option group"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div className={`share-icon-wrapper ${target.iconWrapperClassName}`}>
+                        <target.Icon className={target.iconClassName} />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                        <span className={`share-title ${target.titleClassName}`}>
+                            {target.label}
+                        </span>
+                        <span className="share-description">{target.description}</span>
+                    </div>
+                    <div className="share-block-wrapper">
+                        <MdArrowForwardIos className="text-text-primary/40 text-xl" />
+                    </div>
+                </a>
+            ))}
+        </nav>
+    );
+}
+
 export default function ShareToSocialLink({ title }: { title: string }) {
     const pathname = usePathname();
     const url = `${config.siteUrl}${pathname}`;
@@ -23,12 +113,12 @@ export default function ShareToSocialLink({ title }: { title: string }) {
     const [isOpen, setIsOpen] = useState(false);
     const [copied, setCopied] = useState(false);
 
-    const toggleModal = () => {
-        setIsOpen(!isOpen);
+    const toggleModal = useCallback(() => {
+        setIsOpen(open => !open);
         setCopied(false);
-    };
+    }, []);
 
-    const copyToClipboard = async () => {
+    const copyToClipboard = useCallback(async () => {
         try {
             await navigator.clipboard.writeText(url);
             setCopied(true);
@@ -37,7 +127,7 @@ export default function ShareToSocialLink({ title }: { title: string }) {
             console.error("Failed to copy: ", err);
             setCopied(false);
         }
-    };
+    }, [url]);
 
     return (
         <div className="relative inline-block">
@@ -105,115 +195,7 @@ export default function ShareToSocialLink({ title }: { title: string }) {
                         <div className="bg-text-primary/5 mb-2 h-px w-full"></div>
 
                         <div className="px-3 pb-8">
-                            <nav className="space-y-2">
-                                <a
-                                    href={share.toTwitter(url, title)}
-                                    className="share-option group"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <div className="share-icon-wrapper group-hover:bg-text-primary/20">
-                                        <FaXTwitter className="text-text-primary text-3xl" />
-                                    </div>
-                                    <div className="flex flex-col justify-center">
-                                        <span className="share-title group-hover:text-text-primary">
-                                            X
-                                        </span>
-                                        <span className="share-description">
-                                            Share to your feed
-                                        </span>
-                                    </div>
-                                    <div className="share-block-wrapper">
-                                        <MdArrowForwardIos className="text-text-primary/40 text-xl" />
-                                    </div>
-                                </a>
-
-                                <a
-                                    href={share.toLinkedIn(url)}
-                                    className="share-option group"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <div className="share-icon-wrapper bg-blue-500/10 group-hover:bg-blue-500/20">
-                                        <FaLinkedin className="text-3xl text-[#0A66C2]" />
-                                    </div>
-                                    <div className="flex flex-col justify-center">
-                                        <span className="share-title group-hover:text-[#0A66C2]">
-                                            LinkedIn
-                                        </span>
-                                        <span className="share-description">
-                                            Share with your network
-                                        </span>
-                                    </div>
-                                    <div className="share-block-wrapper">
-                                        <MdArrowForwardIos className="text-text-primary/40 text-xl" />
-                                    </div>
-                                </a>
-
-                                <a
-                                    href={share.toReddit(url, title)}
-                                    className="share-option group"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <div className="share-icon-wrapper bg-orange-500/10 group-hover:bg-orange-500/20">
-                                        <FaRedditAlien className="text-3xl text-[#FF4500]" />
-                                    </div>
-                                    <div className="flex flex-col justify-center">
-                                        <span className="share-title group-hover:text-[#FF4500]">
-                                            Reddit
-                                        </span>
-                                        <span className="share-description">
-                                            Post to a community
-                                        </span>
-                                    </div>
-                                    <div className="share-block-wrapper">
-                                        <MdArrowForwardIos className="text-text-primary/40 text-xl" />
-                                    </div>
-                                </a>
-
-                                <a
-                                    href={share.toHackerNews(url, title)}
-                                    className="share-option group"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <div className="share-icon-wrapper bg-orange-500/10 group-hover:bg-orange-500/20">
-                                        <FaYCombinator className="text-3xl text-[#FF6600]" />
-                                    </div>
-                                    <div className="flex flex-col justify-center">
-                                        <span className="share-title group-hover:text-[#FF6600]">
-                                            Hacker News
-                                        </span>
-                                        <span className="share-description">Submit a story</span>
-                                    </div>
-                                    <div className="share-block-wrapper">
-                                        <MdArrowForwardIos className="text-text-primary/40 text-xl" />
-                                    </div>
-                                </a>
-
-                                <a
-                                    href={share.toFacebook(url)}
-                                    className="share-option group"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <div className="share-icon-wrapper bg-blue-600/10 group-hover:bg-blue-600/20">
-                                        <FaFacebook className="text-3xl text-[#1877F2]" />
-                                    </div>
-                                    <div className="flex flex-col justify-center">
-                                        <span className="share-title group-hover:text-[#1877F2]">
-                                            Facebook
-                                        </span>
-                                        <span className="share-description">
-                                            Share to your timeline
-                                        </span>
-                                    </div>
-                                    <div className="share-block-wrapper">
-                                        <MdArrowForwardIos className="text-text-primary/40 text-xl" />
-                                    </div>
-                                </a>
-                            </nav>
+                            <ShareOptions url={url} title={title} />
                         </div>
                     </dialog>
                 </>

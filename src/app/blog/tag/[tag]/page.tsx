@@ -52,7 +52,7 @@ export default async function TagPage({ params }: TagPageProps) {
                 <h2 className="text-xl md:text-2xl">
                     {articleCount} {articleLabel}
                 </h2>
-                <TagList tags={[tagLabel]} linkBase={undefined} className="mt-3" />
+                <TagList tags={tagLabel} linkBase={undefined} className="mt-3" />
             </div>
 
             {articleCount === 0 ? (

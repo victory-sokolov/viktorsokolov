@@ -77,6 +77,7 @@ async function renderTips() {
     const handle = "victorysokolov";
     console.info(`🕊️ Fetching Tweets for @${handle}`);
     const tweets = await getTweets(handle);
+    const downloadPromises: Promise<void>[] = [];
 
     for (const tweet of tweets) {
         // Create tip directory
@@ -111,9 +112,11 @@ tags: ${hashTags}
             });
         }
 
-        await downloadTweetImage(tweet.image, slug);
+        downloadPromises.push(downloadTweetImage(tweet.image, slug));
         console.info("----------------------------------------------------");
     }
+
+    await Promise.all(downloadPromises);
 }
 
 renderTips().catch(console.error);

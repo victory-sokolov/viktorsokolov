@@ -41,6 +41,8 @@ export const getAllPosts = async (): Promise<PostFrontmatter[]> => {
                     readTime: calculateReadTime(file.content),
                 };
             }
+
+            return undefined;
         })
         .filter(Boolean);
 

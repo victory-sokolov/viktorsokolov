@@ -46,7 +46,7 @@ export const getContent = async (filePath: string) => {
 };
 
 export const sortPostByDate = (posts: PostType[]): PostType[] => {
-    return posts.sort(
+    return posts.toSorted(
         (post1: PostType, post2: PostType) => Date.parse(post2.date) - Date.parse(post1.date),
     );
 };

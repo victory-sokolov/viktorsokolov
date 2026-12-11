@@ -42,18 +42,17 @@ async function getContributions() {
 
 const dayLabels = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-export default async function GitHubContributions() {
-    const data = await getContributions();
-    if (!data || !data.days.length) return null;
-
-    const dayMap = new Map(data.days.map(day => [day.date, day]));
-    const dates = data.days.map(day => day.date).sort();
+function buildWeeks(days: Contribution[]): Contribution[][] {
+    const dayMap = new Map(days.map(day => [day.date, day]));
+    const dates = days.map(day => day.date).toSorted();
     const first = new Date(`${dates[0]}T00:00:00`);
     const last = new Date(`${dates[dates.length - 1]}T00:00:00`);
     const start = new Date(first);
     start.setDate(start.getDate() - start.getDay());
+
     const weeks: Contribution[][] = [];
-    for (let cursor = new Date(start); cursor <= last; cursor.setDate(cursor.getDate() + 7)) {
+    let cursor = new Date(start);
+    while (cursor <= last) {
         const week: Contribution[] = [];
         for (let offset = 0; offset < 7; offset++) {
             const date = new Date(cursor);
@@ -62,12 +61,22 @@ export default async function GitHubContributions() {
             week.push(dayMap.get(key) ?? { date: key, level: 0, count: 0 });
         }
         weeks.push(week);
+        cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 7);
     }
+
+    return weeks;
+}
+
+export default async function GitHubContributions() {
+    const data = await getContributions();
+    if (!data || !data.days.length) return null;
+
+    const weeks = buildWeeks(data.days);
 
     const monthLabels = weeks.map((week, index) => {
         const day = week.find(item => item.date.endsWith("-01"));
         return day ? (
-            <span key={index} style={{ gridColumn: index + 1 }}>
+            <span key={day.date} style={{ gridColumn: index + 1 }}>
                 {new Date(`${day.date}T00:00:00`).toLocaleString("en", { month: "short" })}
             </span>
         ) : null;

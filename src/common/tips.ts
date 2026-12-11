@@ -23,14 +23,13 @@ export const getAllTips = async (): Promise<TipFrontmatter[]> => {
         const lastModified = fs.statSync(filePath).mtime.toString();
         const tags = parseTags(data.tags as string | string[]);
 
-        return {
-            ...data,
+        return Object.assign({}, data, {
             tags,
             content: file.content,
             date: toLongDate(data.date as string),
             featureImage: imgPath,
             lastModified,
-        };
+        });
     });
     const allTips = await Promise.all(tips);
     const sortedTips = sortPostByDate(allTips as TipFrontmatter[]);

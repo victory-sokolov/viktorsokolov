@@ -5,12 +5,12 @@ import { tagToSlug } from "@/common/content-utils";
 const EMPTY_TAGS: string[] = [];
 
 export type TagListProps = {
-    tags?: string[];
+    tags?: string | string[];
     linkBase?: string;
     className?: string;
 };
 const TagList = ({ tags = EMPTY_TAGS, linkBase, className = "" }: TagListProps) => {
-    const normalizedTags = tags.filter(Boolean);
+    const normalizedTags = (typeof tags === "string" ? [tags] : tags).filter(Boolean);
     if (!normalizedTags.length) return null;
 
     const containerClass = ["tag-list", className].filter(Boolean).join(" ");

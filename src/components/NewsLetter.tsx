@@ -7,6 +7,7 @@ const NewsLetterForm = () => {
                 title="Embedded Substack email subscription form"
                 src="https://viktorsokolov.substack.com/embed"
                 height="320"
+                sandbox="allow-scripts allow-forms allow-popups"
                 style={{
                     border: "none",
                     background: "#fff",

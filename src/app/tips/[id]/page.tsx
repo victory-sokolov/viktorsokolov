@@ -37,7 +37,6 @@ export default async function TipPage({ params }: { params: Promise<PageParams> 
     } = post;
 
     const date = frontmatter.date;
-    const tags = frontmatter.tags || [];
 
     return (
         <article className="relative mx-auto mt-[2rem] leading-8 max-sm:relative max-sm:bottom-0 max-sm:max-w-full max-sm:bg-none max-sm:p-0 max-sm:shadow-none">
@@ -65,7 +64,7 @@ export default async function TipPage({ params }: { params: Promise<PageParams> 
             <h1 className="section-title mb-6">
                 <Balancer>{frontmatter.title}</Balancer>
             </h1>
-            <TagList tags={tags} linkBase="/blog/tag" className="mb-8" />
+            <TagList tags={frontmatter.tags} linkBase="/blog/tag" className="mb-8" />
             <MdxRemote source={mdxSource} />
             <NextNPrevious next={nextPost} prev={previousPost} postType={POST_TYPE.TIP} />
             <NewsLetterForm />

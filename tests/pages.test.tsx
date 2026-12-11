@@ -5,6 +5,9 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getPostBySlug } from "@/common/posts";
 import { getTipBySlug } from "@/common/tips";
 
+import type * as BlogPage from "../src/app/blog/[id]/page";
+import type * as TipPage from "../src/app/tips/[id]/page";
+
 let currentPathname = "/blog/solid-principles-in-action";
 
 vi.mock("next/dynamic", () => ({
@@ -35,8 +38,8 @@ vi.mock("@/components/Seo/JsonLd", () => ({
 const blogSlug = "solid-principles-in-action";
 const tipSlug = "delete-all-your-node_modules-venv-and-vendor-folders-periodically";
 
-let blogPageModule: typeof import("../src/app/blog/[id]/page");
-let tipPageModule: typeof import("../src/app/tips/[id]/page");
+let blogPageModule: typeof BlogPage;
+let tipPageModule: typeof TipPage;
 let blogPost: NonNullable<Awaited<ReturnType<typeof getPostBySlug>>>;
 let tipPost: NonNullable<Awaited<ReturnType<typeof getTipBySlug>>>;
 

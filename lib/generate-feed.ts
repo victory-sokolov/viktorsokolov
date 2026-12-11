@@ -57,7 +57,7 @@ export default (async () => {
     const postPromise = posts.map(async (post: PostFrontmatter) => {
         const content = await markdownToHtml(post.content);
         const url = `${baseUrl}/blog/${post.slug}`;
-        const date = updateTimeToCurrent(post.date);
+        const itemDate = updateTimeToCurrent(post.date);
 
         feed.addItem({
             title: post.title,
@@ -67,14 +67,14 @@ export default (async () => {
             content,
             author: [author],
             contributor: [author],
-            date,
+            date: itemDate,
         });
     });
 
     const tipPromise = tips.map(async (tip: TipFrontmatter) => {
         const content = await markdownToHtml(tip.content);
         const url = `${baseUrl}/tips/${tip.slug}`;
-        const date = updateTimeToCurrent(tip.date);
+        const itemDate = updateTimeToCurrent(tip.date);
 
         feed.addItem({
             title: tip.title,
@@ -84,7 +84,7 @@ export default (async () => {
             content,
             author: [author],
             contributor: [author],
-            date,
+            date: itemDate,
         });
     });
 

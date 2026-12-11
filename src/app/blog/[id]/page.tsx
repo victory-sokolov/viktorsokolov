@@ -48,7 +48,6 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
     const date = frontmatter.date;
     const title = frontmatter.title;
     const readTime = frontmatter.readTime || "";
-    const tags = frontmatter.tags || [];
 
     return (
         <>
@@ -109,7 +108,11 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
                                 <DevToLink />
                                 <ShareToSocialLink title={title} />
                             </PostMeta>
-                            <TagList tags={tags} linkBase="/blog/tag" className="mt-0" />
+                            <TagList
+                                tags={frontmatter.tags}
+                                linkBase="/blog/tag"
+                                className="mt-0"
+                            />
                         </div>
                         <div className="mt-8 max-w-none md:mt-12">
                             <MdxRemote source={mdxSource} />
