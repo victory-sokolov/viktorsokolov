@@ -1,7 +1,6 @@
 "use client";
 
-import { TagsMapping } from "../Post/PostLabels"
-
+import { TagsMapping } from "../Post/PostLabels";
 
 type TagKey = keyof typeof TagsMapping;
 
@@ -12,13 +11,11 @@ export const Categories = ({ categories, style }: { categories: string[]; style?
                 .map((category: string) => category.trim().toLowerCase())
                 .map((category: string) => {
                     const tag = TagsMapping[category as TagKey];
-                    return tag
-                        ? (
-                                <div key={category} className="inline-block pb-2 not-first:ml-4">
-                                    {tag()}
-                                </div>
-                            )
-                        : null;
+                    return tag ? (
+                        <div key={category} className="inline-block pb-2 not-first:ml-4">
+                            {tag()}
+                        </div>
+                    ) : null;
                 })}
         </div>
     );

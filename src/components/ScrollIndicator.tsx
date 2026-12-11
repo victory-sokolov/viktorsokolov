@@ -16,9 +16,10 @@ export const ScrollIndicator = () => {
     };
 
     useEffect(() => {
-        updateProgressIndicator();
+        const frame = requestAnimationFrame(updateProgressIndicator);
         window.addEventListener("scroll", updateProgressIndicator, { passive: true });
         return () => {
+            cancelAnimationFrame(frame);
             window.removeEventListener("scroll", updateProgressIndicator);
         };
     }, []);

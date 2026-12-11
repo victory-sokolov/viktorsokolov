@@ -1,11 +1,12 @@
-import { config } from "@/common/appconfig";
-import { getRecentPosts } from "@/common/posts";
-import Hero from "@/components/Hero";
-import GitHubContributions from "@/components/GitHubContributions";
-import { PostItem } from "@/components/Post/PostItem";
-import type { PostFrontmatter } from "@/types/Post";
 import type { Metadata } from "next";
 import Link from "next/link";
+
+import { config } from "@/common/appconfig";
+import { getRecentPosts } from "@/common/posts";
+import GitHubContributions from "@/components/GitHubContributions";
+import Hero from "@/components/Hero";
+import { PostItem } from "@/components/Post/PostItem";
+import type { PostFrontmatter } from "@/types/Post";
 
 export const metadata: Metadata = {
     title: config.title,

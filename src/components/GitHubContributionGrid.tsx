@@ -7,7 +7,9 @@ type Contribution = { date: string; level: number; count: number };
 
 export default function GitHubContributionGrid({ weeks }: { weeks: Contribution[][] }) {
     const [activeDay, setActiveDay] = useState<Contribution | null>(null);
-    const [tooltipPosition, setTooltipPosition] = useState<{ left: number; top: number } | null>(null);
+    const [tooltipPosition, setTooltipPosition] = useState<{ left: number; top: number } | null>(
+        null,
+    );
 
     function showTooltip(day: Contribution, left: number, top: number) {
         setActiveDay(day);
@@ -29,9 +31,9 @@ export default function GitHubContributionGrid({ weeks }: { weeks: Contribution[
     return (
         <div className="github-contributions-chart">
             <div className="github-contributions-weeks">
-                {weeks.map((week) => (
+                {weeks.map(week => (
                     <div className="github-contributions-week" key={week[0].date}>
-                        {week.map((day) => {
+                        {week.map(day => {
                             const date = new Date(`${day.date}T00:00:00Z`);
                             const formattedDate = date.toLocaleDateString("en-US", {
                                 weekday: "long",
@@ -48,12 +50,12 @@ export default function GitHubContributionGrid({ weeks }: { weeks: Contribution[
                                     tabIndex={0}
                                     className={`github-contributions-day level-${day.level}`}
                                     aria-label={description}
-                                    onPointerMove={(event) => handlePointerMove(event, day)}
+                                    onPointerMove={event => handlePointerMove(event, day)}
                                     onPointerLeave={() => {
                                         setActiveDay(null);
                                         setTooltipPosition(null);
                                     }}
-                                    onFocus={(event) => handleFocus(event, day)}
+                                    onFocus={event => handleFocus(event, day)}
                                     onBlur={() => {
                                         setActiveDay(null);
                                         setTooltipPosition(null);
@@ -65,7 +67,8 @@ export default function GitHubContributionGrid({ weeks }: { weeks: Contribution[
                 ))}
             </div>
             <p className="sr-only" aria-live="polite" aria-atomic="true">
-                {activeDay && `${activeDay.count} contributions on ${new Date(`${activeDay.date}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}`}
+                {activeDay &&
+                    `${activeDay.count} contributions on ${new Date(`${activeDay.date}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}`}
             </p>
             {activeDay && tooltipPosition && (
                 <div
@@ -73,7 +76,12 @@ export default function GitHubContributionGrid({ weeks }: { weeks: Contribution[
                     role="tooltip"
                     style={{ left: tooltipPosition.left, top: tooltipPosition.top }}
                 >
-                    {activeDay.count} contributions on {new Date(`${activeDay.date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
+                    {activeDay.count} contributions on{" "}
+                    {new Date(`${activeDay.date}T00:00:00Z`).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        timeZone: "UTC",
+                    })}
                 </div>
             )}
         </div>

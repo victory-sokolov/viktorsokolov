@@ -1,3 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
 /**
  * Validates the content structure for posts and tips.
  *
@@ -12,9 +16,6 @@
  */
 import { slugify } from "@vsokolov/utils";
 import matter from "gray-matter";
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
 
 const contentDir = path.join(process.cwd(), "content");
 

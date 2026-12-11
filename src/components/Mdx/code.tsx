@@ -1,4 +1,3 @@
-/* eslint ts/no-require-imports: 0 */
 "use client";
 
 import { Highlight, themes } from "prism-react-renderer";
@@ -16,7 +15,7 @@ export const Code: React.FC<{ children: CodeBlockElement }> = ({ children }) => 
     const language = children.props.className.split("-")[1];
 
     const copyToClipboard = () => {
-        navigator.clipboard.writeText(codeString);
+        void navigator.clipboard.writeText(codeString);
         setIsCopied(true);
         setTimeout(setIsCopied, 4000, false);
     };
@@ -29,27 +28,20 @@ export const Code: React.FC<{ children: CodeBlockElement }> = ({ children }) => 
                         <span className="red"></span>
                         <span className="yellow"></span>
                         <span className="green"></span>
-                        <div
+                        <button
+                            type="button"
                             className={`ml-auto flex items-center max-sm:hidden ${isCopied ? "cursor-default" : "cursor-pointer"}`}
-                            onClick={isCopied ? undefined : copyToClipboard}
-                            onKeyDown={(e) => {
-                                    if ((e.key === "Enter" || e.key === " ") && !isCopied) {
-                                        if (e.key === " ") e.preventDefault();
-                                        copyToClipboard();
-                                    }
-                                }}
-                            role="button"
-                            tabIndex={0}
+                            onClick={() => {
+                                if (!isCopied) copyToClipboard();
+                            }}
                             aria-label="Copy code to clipboard"
                         >
-                            {isCopied
-                                ? (
-                                        <span className="text-xl font-medium text-white">🎉 Copied!</span>
-                                    )
-                                : (
-                                        <BsClipboardCheck className="h-5 w-5" />
-                                    )}
-                        </div>
+                            {isCopied ? (
+                                <span className="text-xl font-medium text-white">🎉 Copied!</span>
+                            ) : (
+                                <BsClipboardCheck className="h-5 w-5" />
+                            )}
+                        </button>
                     </div>
                     <pre style={style} tabIndex={0} aria-label={`${language} code example`}>
                         <code className={className}>

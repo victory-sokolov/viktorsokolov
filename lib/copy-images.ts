@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-/* eslint no-console: 0 */
+
 import { endsWithAny } from "@vsokolov/utils";
 
 const fsPromises = fs.promises;
@@ -28,7 +28,7 @@ export default (async () => {
     // Get all images from posts and tips folder
     imagesDirs.forEach(async folder => {
         const subDirectories = getDirectories(folder);
-        for await (const dir of subDirectories) {
+        for (const dir of subDirectories) {
             const images = await getAllImagesInDirectory(`${folder}/${dir}`);
 
             for (const image of images) {

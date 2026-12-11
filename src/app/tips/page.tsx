@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import type { TipFrontmatter } from "@/types/Post";
+
 import { buildCanonicalAlternates } from "@/common/metadata";
 import { getAllTips } from "@/common/tips";
 import { PostItem } from "@/components/Post";
+import type { TipFrontmatter } from "@/types/Post";
 
 export const metadata: Metadata = {
     title: "Developments tips",

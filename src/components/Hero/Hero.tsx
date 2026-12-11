@@ -1,4 +1,5 @@
 import React from "react";
+
 import SocialMedia from "@/components/Social";
 
 export const Hero: React.FC = () => {
@@ -12,9 +13,7 @@ export const Hero: React.FC = () => {
                 I'm a Software Engineer mainly working with Python, Node, TypeScript and React.
                 Sharing my learnings and building products in public.
             </p>
-            <p className="lead mb-6">
-                Follow me on other platforms:
-            </p>
+            <p className="lead mb-6">Follow me on other platforms:</p>
             <SocialMedia size={24} />
         </section>
     );

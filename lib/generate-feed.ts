@@ -1,12 +1,14 @@
-import type { PostFrontmatter, TipFrontmatter } from "@/types/Post";
 import { writeFileSync } from "node:fs";
 import process from "node:process";
+
 import { Feed } from "feed";
 import { remark } from "remark";
 import remarkHtml from "remark-html";
+
 import { config } from "@/common/appconfig";
 import { getAllPosts } from "@/common/posts";
 import { getAllTips } from "@/common/tips";
+import type { PostFrontmatter, TipFrontmatter } from "@/types/Post";
 
 async function markdownToHtml(markdown: string) {
     const result = await remark().use(remarkHtml).process(markdown);

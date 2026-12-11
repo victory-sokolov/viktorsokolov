@@ -1,6 +1,7 @@
 import process from "node:process";
-import type { NextConfig } from "next";
+
 import NextBundleAnalyzer from "@next/bundle-analyzer";
+import type { NextConfig } from "next";
 import nextPWA from "next-pwa";
 import runtimeCaching from "next-pwa/cache.js";
 

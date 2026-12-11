@@ -1,7 +1,5 @@
 "use client";
 
-import { config } from "@/common/appconfig";
-import share from "@/common/share";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
@@ -14,6 +12,9 @@ import {
 } from "react-icons/fa6";
 import { IoClose } from "react-icons/io5";
 import { MdArrowForwardIos, MdContentCopy } from "react-icons/md";
+
+import { config } from "@/common/appconfig";
+import share from "@/common/share";
 
 export default function ShareToSocialLink({ title }: { title: string }) {
     const pathname = usePathname();
@@ -51,23 +52,16 @@ export default function ShareToSocialLink({ title }: { title: string }) {
 
             {isOpen ? (
                 <>
-                    <div
+                    <button
+                        type="button"
                         className="share-modal-overlay"
                         onClick={toggleModal}
-                        onKeyDown={e => {
-                            if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
-                                if (e.key === " ") e.preventDefault();
-                                toggleModal();
-                            }
-                        }}
-                        role="button"
-                        tabIndex={0}
                         aria-label="Close modal"
                     />
-                    <div
-                        className="share-modal-content"
-                        role="dialog"
-                        aria-modal={true}
+                    <dialog
+                        open
+                        className="share-modal-content text-text-primary"
+                        aria-modal="true"
                         aria-labelledby="modal-label"
                     >
                         <button
@@ -221,7 +215,7 @@ export default function ShareToSocialLink({ title }: { title: string }) {
                                 </a>
                             </nav>
                         </div>
-                    </div>
+                    </dialog>
                 </>
             ) : null}
         </div>

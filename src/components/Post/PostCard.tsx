@@ -1,9 +1,10 @@
 "use client";
 
-import type { PostFrontmatter } from "@/types/Post";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+
+import type { PostFrontmatter } from "@/types/Post";
 
 import { PostMeta } from "./PostMeta";
 
@@ -17,10 +18,7 @@ export const PostCard: React.FC<PostFrontmatter> = ({
     id,
 }) => {
     return (
-        <div
-            key={id}
-            className="post-card"
-        >
+        <div key={id} className="post-card">
             <Link href={`/blog/${slug}`} aria-label={title}>
                 <div className="flex h-full flex-col">
                     <div className="w-full overflow-hidden rounded-t-lg">

@@ -1,33 +1,56 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 type Theme = "dark" | "light";
 
+const STORAGE_KEY = "theme";
+const THEME_EVENT = "themechange";
+
+function getTheme(): Theme {
+    return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+}
+
+function applyTheme(theme: Theme) {
+    document.documentElement.classList.toggle("light", theme === "light");
+}
+
+function subscribe(onStoreChange: () => void) {
+    const handler = () => {
+        onStoreChange();
+    };
+
+    window.addEventListener("storage", handler);
+    window.addEventListener(THEME_EVENT, handler);
+
+    return () => {
+        window.removeEventListener("storage", handler);
+        window.removeEventListener(THEME_EVENT, handler);
+    };
+}
+
+function subscribeMounted() {
+    return () => {};
+}
+
 export function useTheme() {
-    const [theme, setTheme] = useState<Theme>("dark");
-    const [mounted, setMounted] = useState(false);
+    const theme = useSyncExternalStore<Theme>(subscribe, getTheme, () => "dark");
+    const mounted = useSyncExternalStore(
+        subscribeMounted,
+        () => true,
+        () => false,
+    );
 
     useEffect(() => {
-        setMounted(true);
-        const storedTheme = localStorage.getItem("theme") as Theme | null;
+        applyTheme(theme);
+    }, [theme]);
 
-        if (storedTheme) {
-            setTheme(storedTheme);
-            document.documentElement.classList.toggle("light", storedTheme === "light");
-        } else {
-            // Default to dark theme
-            setTheme("dark");
-            document.documentElement.classList.remove("light");
-        }
+    const toggleTheme = useCallback(() => {
+        const newTheme = getTheme() === "dark" ? "light" : "dark";
+        localStorage.setItem(STORAGE_KEY, newTheme);
+        applyTheme(newTheme);
+        window.dispatchEvent(new Event(THEME_EVENT));
     }, []);
-
-    const toggleTheme = () => {
-        const newTheme = theme === "dark" ? "light" : "dark";
-        setTheme(newTheme);
-        localStorage.setItem("theme", newTheme);
-        document.documentElement.classList.toggle("light", newTheme === "light");
-    };
 
     return {
         theme,

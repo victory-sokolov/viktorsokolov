@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Balancer from "react-wrap-balancer";
+
 import { tagToSlug } from "@/common/content-utils";
 import { buildCanonicalAlternates } from "@/common/metadata";
 import { getAllPostTags, getPostsByTag } from "@/common/posts";
@@ -46,50 +47,41 @@ export default async function TagPage({ params }: TagPageProps) {
         <div className="w-full">
             <div className="section-header">
                 <h1 className="section-title mb-4">
-                    <Balancer>
-                        Posts tagged
-                        {" "}
-                        #
-                        {tagLabel}
-                    </Balancer>
+                    <Balancer>Posts tagged #{tagLabel}</Balancer>
                 </h1>
                 <h2 className="text-xl md:text-2xl">
-                    {articleCount}
-                    {" "}
-                    {articleLabel}
+                    {articleCount} {articleLabel}
                 </h2>
                 <TagList tags={[tagLabel]} linkBase={undefined} className="mt-3" />
             </div>
 
-            {articleCount === 0
-                ? (
-                        <p className="text-lg">No content found for this tag yet.</p>
-                    )
-                : (
-                        <div className="flex w-full flex-col gap-10">
-                            {posts.length > 0 && (
-                                <div>
-                                    <h2 className="mb-4 text-2xl font-semibold">Blog posts</h2>
-                                    <div className="blog-posts-list w-full">
-                                        {posts.map(post => (
-                                            <PostItem key={post.slug} post={post} />
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {tips.length > 0 && (
-                                <div>
-                                    <h2 className="mb-4 text-2xl font-semibold">Tips</h2>
-                                    <div className="blog-posts-list w-full">
-                                        {tips.map(tip => (
-                                            <PostItem key={tip.slug} post={tip} type="tips" />
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
+            {articleCount === 0 ? (
+                <p className="text-lg">No content found for this tag yet.</p>
+            ) : (
+                <div className="flex w-full flex-col gap-10">
+                    {posts.length > 0 && (
+                        <div>
+                            <h2 className="mb-4 text-2xl font-semibold">Blog posts</h2>
+                            <div className="blog-posts-list w-full">
+                                {posts.map(post => (
+                                    <PostItem key={post.slug} post={post} />
+                                ))}
+                            </div>
                         </div>
                     )}
+
+                    {tips.length > 0 && (
+                        <div>
+                            <h2 className="mb-4 text-2xl font-semibold">Tips</h2>
+                            <div className="blog-posts-list w-full">
+                                {tips.map(tip => (
+                                    <PostItem key={tip.slug} post={tip} type="tips" />
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </div>
+            )}
         </div>
     );
 }

@@ -1,6 +1,7 @@
 import { Buffer } from "node:buffer";
 import fs from "node:fs";
 import process from "node:process";
+
 import axios from "axios";
 import { fileTypeFromBuffer } from "file-type";
 import { TwitterApi } from "twitter-api-v2";
@@ -28,10 +29,10 @@ export default async function getTweets(username: string) {
     const timeline = await client.v2.userTimeline(process.env.TWITTER_TIMELINE_ID!, {
         "tweet.fields": ["id", "created_at", "attachments", "entities", "text"],
         "media.fields": ["url", "alt_text", "media_key"],
-        "exclude": ["replies", "retweets"],
-        "expansions": ["attachments.media_keys"],
-        "start_time": startTime.toISOString(),
-        "end_time": endTime.toISOString(),
+        exclude: ["replies", "retweets"],
+        expansions: ["attachments.media_keys"],
+        start_time: startTime.toISOString(),
+        end_time: endTime.toISOString(),
     });
 
     const tweetData = [];
@@ -79,7 +80,11 @@ async function renderTips() {
 
     for (const tweet of tweets) {
         // Create tip directory
-        const description = tweet.text.replace(/\r?\n/g, " ").replace(/\\/g, "\\\\").replace(/"/g, '\\"').trim();
+        const description = tweet.text
+            .replace(/\r?\n/g, " ")
+            .replace(/\\/g, "\\\\")
+            .replace(/"/g, '\\"')
+            .trim();
         const slug = removeCharacters(tweet.title).toLowerCase().trim().replace(REGEX.space, "-");
         const imgName = `${slug}.jpg`;
         const hashTags = tweet.hashTags.join(",") || "text";

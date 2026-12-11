@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
+
 import { config } from "@/common/appconfig";
 import type { PostFrontmatter, TipFrontmatter } from "@/types/Post";
-import type { Metadata } from "next";
 
 const baseUrl = config.siteUrl.endsWith("/") ? config.siteUrl.slice(0, -1) : config.siteUrl;
 

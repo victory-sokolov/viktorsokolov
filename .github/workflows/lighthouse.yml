@@ -1,18 +1,18 @@
 name: Lighthouse CI
 
 on:
-  workflow_dispatch:
-  pull_request:
-    branches: [main, master]
-    types: [opened, reopened, synchronize, labeled]
+    workflow_dispatch:
+    pull_request:
+        branches: [main, master]
+        types: [opened, reopened, synchronize, labeled]
 
 permissions:
-  contents: read
-  pull-requests: write
+    contents: read
+    pull-requests: write
 
 jobs:
-  lighthouseci:
-    uses: victory-sokolov/github-actions/.github/workflows/lighthouse.yml@main
-    secrets:
-      DOTENV_PRIVATE_KEY: ${{ secrets.DOTENV_PRIVATE_KEY }}
-      LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+    lighthouseci:
+        uses: victory-sokolov/github-actions/.github/workflows/lighthouse.yml@main
+        secrets:
+            DOTENV_PRIVATE_KEY: ${{ secrets.DOTENV_PRIVATE_KEY }}
+            LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}

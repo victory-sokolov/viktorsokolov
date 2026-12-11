@@ -1,3 +1,7 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next/types";
+import Balancer from "react-wrap-balancer";
+
 import { config } from "@/common/appconfig";
 import { buildCanonicalUrl, generatePostMetadata } from "@/common/metadata";
 import { getTipBySlug } from "@/common/tips";
@@ -8,9 +12,6 @@ import { JsonLd } from "@/components/Seo/JsonLd";
 import TagList from "@/components/Tags";
 import { POST_TYPE } from "@/types/enums";
 import type { PageParams } from "@/types/types";
-import type { Metadata } from "next/types";
-import { notFound } from "next/navigation";
-import Balancer from "react-wrap-balancer";
 
 export async function generateMetadata({
     params,

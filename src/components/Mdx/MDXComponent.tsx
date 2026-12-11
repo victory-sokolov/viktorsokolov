@@ -14,7 +14,8 @@ type MDXComponentsProp = {
 };
 
 const CustomLink = ({ href, children }: { href: Route | string; children: React.ReactNode }) => {
-    const isExternal = typeof href === "string" && (href.startsWith("http") || href.startsWith("//"));
+    const isExternal =
+        typeof href === "string" && (href.startsWith("http") || href.startsWith("//"));
 
     if (isExternal) {
         return (
@@ -34,7 +35,8 @@ const CustomLink = ({ href, children }: { href: Route | string; children: React.
 const MdxImg: React.FC<ImageProps> = ({ src, width, height, alt, blurDataURL, ...prop }) => {
     const pathname = usePathname();
     const blogPostUrl = pathname.replace("blog", "posts");
-    const imgSrc = `${blogPostUrl}/${src}`;
+    const srcString = typeof src === "string" ? src : "src" in src ? src.src : src.default.src;
+    const imgSrc = `${blogPostUrl}/${srcString}`;
 
     const props = {
         loading: "lazy",

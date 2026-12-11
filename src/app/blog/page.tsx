@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import { config } from "@/common/appconfig";
 import { buildCanonicalAlternates } from "@/common/metadata";
 import { getAllPosts } from "@/common/posts";
@@ -19,15 +20,13 @@ const Blog = async () => {
             <div className="section-header">
                 <h1 className="section-title mb-4">Blog Posts ↓</h1>
                 <h2 className="text-xl md:text-2xl">
-                    {posts.length}
-                    {" "}
-                    Article
+                    {posts.length} Article
                     {posts.length !== 1 ? "s" : ""}
                 </h2>
             </div>
 
             <div className="blog-posts-list w-full">
-                {posts.map((post) => (
+                {posts.map(post => (
                     <PostItem key={post.slug} post={post} />
                 ))}
             </div>
