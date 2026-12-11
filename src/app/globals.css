@@ -196,7 +196,6 @@ a:active {
   color: rgb(var(--color-secondary-600));
 }
 
-
 .article-title {
   color: rgb(var(--color-text-primary));
 }
@@ -608,4 +607,189 @@ h2 {
 .post-list {
   display: grid;
   grid-template-columns: 1fr;
+}
+
+.github-contributions {
+  margin: 0 0 4.4rem;
+  padding: 2rem;
+  overflow: hidden;
+  border: 1px solid rgb(var(--color-text-primary) / 8%);
+  border-radius: 2rem;
+  background: rgb(var(--color-surface));
+}
+
+.github-contributions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.github-contributions-header h2 {
+  margin: 0;
+  color: rgb(var(--color-text-primary) / 60%);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.github-contributions-header h2 strong {
+  color: rgb(var(--color-text-primary));
+  font-weight: 600;
+}
+
+.github-contributions-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: rgb(var(--color-text-primary) / 60%);
+  white-space: nowrap;
+}
+
+.github-contributions-header a svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.github-contributions-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 0.4rem;
+}
+
+.github-contributions-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.github-contributions-calendar {
+  width: max-content;
+  min-width: 100%;
+}
+
+.github-contributions-months,
+.github-contributions-weeks {
+  display: grid;
+  grid-template-columns: repeat(53, 1.2rem);
+  gap: 0.3rem;
+}
+
+.github-contributions-months {
+  height: 2rem;
+  margin-left: 3.6rem;
+  color: rgb(var(--color-text-primary) / 60%);
+  font-size: 1.2rem;
+}
+
+.github-contributions-months span {
+  white-space: nowrap;
+}
+
+.github-contributions-body {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.github-contributions-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 0.3rem;
+  width: 2.8rem;
+  flex: 0 0 2.8rem;
+  color: rgb(var(--color-text-primary) / 60%);
+  font-size: 1.1rem;
+}
+
+.github-contributions-weekdays span {
+  align-self: center;
+}
+
+.github-contributions-chart {
+  flex: 0 0 auto;
+}
+
+.github-contributions-weeks {
+  grid-auto-flow: column;
+  grid-auto-columns: 1.2rem;
+  grid-template-rows: 1fr;
+  flex: 0 0 auto;
+}
+
+.github-contributions-week {
+  display: grid;
+  grid-template-rows: repeat(7, 1.2rem);
+  gap: 0.3rem;
+}
+
+.github-contributions-day {
+  display: block;
+  width: 1.2rem;
+  aspect-ratio: 1;
+  border-radius: 0.3rem;
+  background: #161b22;
+  cursor: pointer;
+  transition: outline-color 120ms ease, transform 120ms ease;
+}
+
+.github-contributions-day.level-1 { background: #0e4429; }
+.github-contributions-day.level-2 { background: #006d32; }
+.github-contributions-day.level-3 { background: #26a641; }
+.github-contributions-day.level-4 { background: #39d353; }
+
+.github-contributions-day:hover,
+.github-contributions-day:focus-visible {
+  outline: 2px solid rgb(var(--color-text-primary) / 75%);
+  outline-offset: 2px;
+  transform: scale(1.12);
+}
+
+.light .github-contributions-day.level-0 { background: #ebedf0; }
+.light .github-contributions-day.level-1 { background: #9be9a8; }
+.light .github-contributions-day.level-2 { background: #40c463; }
+.light .github-contributions-day.level-3 { background: #30a14e; }
+.light .github-contributions-day.level-4 { background: #216e39; }
+
+.github-contributions-tooltip {
+  position: fixed;
+  z-index: 100;
+  max-width: calc(100vw - 1.6rem);
+  padding: 1rem 1.4rem;
+  transform: translateY(-50%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1.2rem;
+  background: #0d1117;
+  box-shadow: 0 0.8rem 2.4rem rgb(0 0 0 / 35%);
+  color: #f0f6fc;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.github-contributions-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  color: rgb(var(--color-text-primary) / 60%);
+  font-size: 1.2rem;
+}
+
+.github-contributions-legend .github-contributions-day {
+  width: 1.2rem;
+  flex: 0 0 1.2rem;
+}
+
+@media (width <= 640px) {
+  .github-contributions {
+    margin-bottom: 3.6rem;
+    padding: 1.6rem;
+    border-radius: 1.6rem;
+  }
+
+  .github-contributions-header h2 {
+    font-size: 1.5rem;
+  }
+
 }
