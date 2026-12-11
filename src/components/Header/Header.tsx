@@ -41,11 +41,12 @@ export const Header: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        if (!headerRef.current) return;
-        handleScroll();
+        if (headerRef.current) {
+            handleScroll();
 
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        window.addEventListener("resize", handleScroll);
+            window.addEventListener("scroll", handleScroll, { passive: true });
+            window.addEventListener("resize", handleScroll);
+        }
 
         return () => {
             window.removeEventListener("scroll", handleScroll);
@@ -55,13 +56,9 @@ export const Header: React.FC = () => {
 
     return (
         <div className="relative">
-            <div
-                ref={sentinelRef}
-                aria-hidden
-                className="absolute top-0 h-1 w-full"
-            />
+            <div ref={sentinelRef} aria-hidden className="absolute top-0 h-1 w-full" />
             {sticky.isSticky && <div style={{ height: sticky.offset }} />}
-            <header className={`${sticky.isSticky ? "sticky" : ""}`} ref={headerRef}>
+            <header className={sticky.isSticky ? "sticky" : ""} ref={headerRef}>
                 <div className="z-20 w-full py-6">
                     <Nav aria-label="Navigation" isSticky={sticky.isSticky} />
                 </div>

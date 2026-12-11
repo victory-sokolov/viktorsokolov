@@ -1,11 +1,19 @@
-import type { TipFrontmatter } from "@/types/Post";
-import { filterFalsyFromObject, toLongDate } from "@vsokolov/utils";
-import matter from "gray-matter";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
-import { getPostData, parseTags, sortPostByDate, tagToSlug } from "./content-utils";
+import { filterFalsyFromObject, toLongDate } from "@vsokolov/utils";
+import matter from "gray-matter";
+
+import type { TipFrontmatter } from "@/types/Post";
+
+import {
+    getPostData,
+    isTipFrontmatter,
+    parseTags,
+    sortPostByDate,
+    tagToSlug,
+} from "./content-utils";
 import { filterFolders } from "./utils";
 
 export const getAllTips = async (): Promise<TipFrontmatter[]> => {
@@ -17,21 +25,23 @@ export const getAllTips = async (): Promise<TipFrontmatter[]> => {
         const filePath = `${tipsPath}/${slug}/${slug}.mdx`;
         const file = matter.read(filePath);
         const data = filterFalsyFromObject(file.data);
+        if (!isTipFrontmatter(data)) {
+            throw new Error(`Invalid frontmatter in ${filePath}`);
+        }
         const imgPath = data.featureImage ? `/tips/${slug}/${data.featureImage}` : undefined;
         const lastModified = fs.statSync(filePath).mtime.toString();
-        const tags = parseTags(data.tags as string | string[]);
+        const tags = parseTags(data.tags);
 
-        return {
-            ...data,
+        return Object.assign({}, data, {
             tags,
             content: file.content,
-            date: toLongDate(data.date as string),
+            date: toLongDate(data.date),
             featureImage: imgPath,
             lastModified,
-        };
+        });
     });
     const allTips = await Promise.all(tips);
-    const sortedTips = sortPostByDate(allTips as TipFrontmatter[]);
+    const sortedTips = sortPostByDate(allTips);
     return JSON.parse(JSON.stringify(sortedTips));
 };
 

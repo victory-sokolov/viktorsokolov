@@ -1,9 +1,11 @@
+import fs from "node:fs";
+
+import type { MetadataRoute } from "next/types";
+
 import { config } from "@/common/appconfig";
 import { tagToSlug } from "@/common/content-utils";
 import { getAllPosts, getAllPostTags } from "@/common/posts";
 import { getAllTips, getAllTipTags } from "@/common/tips";
-import type { MetadataRoute } from "next/types";
-import fs from "node:fs";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const allPosts = await getAllPosts();

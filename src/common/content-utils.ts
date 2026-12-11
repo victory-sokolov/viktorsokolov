@@ -1,11 +1,25 @@
-import type { PostFrontmatter, PostType, TipFrontmatter } from "@/types/Post";
+import fs from "node:fs";
+
 import { slugify, toLongDate } from "@vsokolov/utils";
 import matter from "gray-matter";
 import { serialize } from "next-mdx-remote/serialize";
-import fs from "node:fs";
 import rehypeSlug from "rehype-slug";
 
+import type { PostFrontmatter, PostType, TipFrontmatter } from "@/types/Post";
+
 const TAG_SPLIT_REGEX = /[, ]+/;
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null;
+
+export const isPostFrontmatter = (data: unknown): data is PostFrontmatter =>
+    isRecord(data) &&
+    typeof data.title === "string" &&
+    typeof data.description === "string" &&
+    typeof data.published === "boolean";
+
+export const isTipFrontmatter = (data: unknown): data is TipFrontmatter =>
+    isRecord(data) && typeof data.title === "string" && typeof data.description === "string";
 
 export const getSerializedContent = async (content: string) => {
     const options = {
@@ -44,7 +58,7 @@ export const getContent = async (filePath: string) => {
 };
 
 export const sortPostByDate = (posts: PostType[]): PostType[] => {
-    return posts.sort(
+    return posts.toSorted(
         (post1: PostType, post2: PostType) => Date.parse(post2.date) - Date.parse(post1.date),
     );
 };

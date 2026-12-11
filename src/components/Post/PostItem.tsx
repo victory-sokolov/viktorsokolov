@@ -1,5 +1,6 @@
-import type { PostType } from "@/types/Post";
 import Link from "next/link";
+
+import type { PostType } from "@/types/Post";
 
 import { PostMeta } from "./PostMeta";
 
@@ -20,9 +21,7 @@ export const PostItem = ({ post, type = "blog" }: { post: PostType; type?: "blog
                     style={{ justifyContent: "flex-start", paddingLeft: 0 }}
                 />
 
-                <p className="m-0 mt-4 text-[1.6rem] leading-[1.7] max-sm:text-base">
-                    {excerpt}
-                </p>
+                <p className="m-0 mt-4 text-[1.6rem] leading-[1.7] max-sm:text-base">{excerpt}</p>
             </div>
         </article>
     );

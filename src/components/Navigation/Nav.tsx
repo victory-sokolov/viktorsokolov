@@ -3,7 +3,8 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
+
 import { ScrollIndicator } from "@/components/ScrollIndicator";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -29,6 +30,14 @@ export const Nav: React.FC<Props> = ({ isSticky }) => {
     const [isOpen, setIsOpen] = useState(false);
     const pathname = usePathname();
 
+    const toggleMenu = useCallback(() => {
+        setIsOpen(open => !open);
+    }, []);
+
+    const closeMenu = useCallback(() => {
+        setIsOpen(false);
+    }, []);
+
     return (
         <>
             <nav className="relative">
@@ -37,7 +46,7 @@ export const Nav: React.FC<Props> = ({ isSticky }) => {
                         {/* Mobile menu button */}
                         <button
                             type="button"
-                            onClick={() => setIsOpen(!isOpen)}
+                            onClick={toggleMenu}
                             aria-expanded={isOpen}
                             className="hover-bg relative inline-flex items-center justify-center rounded-md p-2 text-[rgb(var(--color-text-primary))] focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-500 sm:hidden"
                         >
@@ -104,31 +113,33 @@ export const Nav: React.FC<Props> = ({ isSticky }) => {
                 </div>
 
                 {/* Mobile menu */}
-                {isOpen && (
-                    <div className="sm:hidden">
-                        <div className="flex flex-col items-center space-y-1 px-2 pt-2 pb-3">
-                            {navLinks.map(({ href, label, prefetch }) => (
-                                <Link
-                                    key={href}
-                                    href={href}
-                                    prefetch={prefetch}
-                                    onClick={() => setIsOpen(false)}
-                                    className={`nav-link rounded-md ${
-                                        pathname === href
-                                            ? "nav-link-active"
-                                            : "nav-link-inactive hover-bg"
-                                    }`}
-                                    aria-current={pathname === href ? "page" : undefined}
-                                >
-                                    {label}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-                )}
+                {isOpen && <MobileMenu pathname={pathname} onNavigate={closeMenu} />}
             </nav>
 
             {isSticky && !isOpen && <ScrollIndicator />}
         </>
     );
 };
+
+function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
+    return (
+        <div className="sm:hidden">
+            <div className="flex flex-col items-center space-y-1 px-2 pt-2 pb-3">
+                {navLinks.map(({ href, label, prefetch }) => (
+                    <Link
+                        key={href}
+                        href={href}
+                        prefetch={prefetch}
+                        onClick={onNavigate}
+                        className={`nav-link rounded-md ${
+                            pathname === href ? "nav-link-active" : "nav-link-inactive hover-bg"
+                        }`}
+                        aria-current={pathname === href ? "page" : undefined}
+                    >
+                        {label}
+                    </Link>
+                ))}
+            </div>
+        </div>
+    );
+}

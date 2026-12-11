@@ -1,0 +1,55 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "categories": {
+        "correctness": "error",
+        "suspicious": "warn",
+        "pedantic": "off",
+        "style": "off",
+        "perf": "warn"
+    },
+    "plugins": [
+        "typescript",
+        "import",
+        "react",
+        "react-perf",
+        "jsx-a11y",
+        "nextjs",
+        "promise",
+        "vitest",
+        "eslint",
+        "unicorn",
+        "oxc"
+    ],
+    "rules": {
+        "eslint/no-unused-vars": [
+            "error",
+            { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+        ],
+        "eslint/no-console": ["warn", { "allow": ["warn", "error", "info"] }],
+        "eslint/no-debugger": "off",
+        "react/jsx-key": "warn",
+        "eslint/max-lines-per-function": [
+            "warn",
+            { "skipBlankLines": true, "skipComments": true, "max": 100 }
+        ],
+        "eslint/max-lines": ["warn", { "max": 400, "skipBlankLines": true, "skipComments": true }],
+        "typescript/consistent-type-imports": "warn",
+        "import/no-named-as-default": "off",
+        "import/no-unassigned-import": "off",
+        "react-perf/jsx-no-new-object-as-prop": "off",
+        "react/react-in-jsx-scope": "off",
+        "promise/avoid-new": "off",
+        "typescript/no-base-to-string": "warn"
+    },
+    "ignorePatterns": [
+        "node_modules/**",
+        ".next/**",
+        ".vercel/**",
+        "out/**",
+        "coverage/**",
+        "public/**",
+        "content/**",
+        "next-env.d.ts",
+        "**/*.d.ts"
+    ]
+}

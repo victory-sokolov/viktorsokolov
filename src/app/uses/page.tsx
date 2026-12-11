@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import { getContent } from "@/common/content-utils";
 import { buildCanonicalAlternates } from "@/common/metadata";
 import { MdxRemote } from "@/components/Mdx";

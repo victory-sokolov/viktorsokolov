@@ -1,27 +1,20 @@
 {
     "name": "victory-sokolov-blog",
-    "type": "module",
     "version": "1.0.0",
     "private": true,
+    "license": "MIT",
     "author": {
         "name": "Viktor Sokolov"
     },
-    "license": "MIT",
-    "engines": {
-        "bun": ">= 1.2.4",
-        "npm": "please use bun",
-        "yarn": "please use bun",
-        "node": ">=24.0.0"
-    },
+    "type": "module",
     "scripts": {
         "dev": "bun --bun next dev --experimental-https",
         "build": "bun --bun next build",
         "start": "bun --bun next start",
         "test": "vitest run",
         "analyze": "ANALYZE=true bun run build",
-        "lint": "eslint .",
-        "lint:fix": "eslint --fix .",
-        "lint:mdx": "bun eslint content/**/*.mdx",
+        "lint": "oxlint . --type-aware",
+        "lint:fix": "oxlint . --fix",
         "lint:style": "stylelint '**/*.css'",
         "lint:style:fix": "stylelint '**/*.css' --fix",
         "fix": "bun run lint:fix && bun run lint:style:fix",
@@ -29,8 +22,8 @@
         "install:prod": "bun install --frozen-lockfile --production",
         "commit": "cz",
         "prepare": "husky || true",
-        "format": "prettier --config ./.prettierrc src/**/*.{ts,tsx} --write",
-        "format:check": "prettier --config ./.prettierrc src/**/*.{ts,tsx}",
+        "format": "oxfmt --write .",
+        "format:check": "oxfmt --check .",
         "prebuild": "bun run generate",
         "generate": "npm-run-all generate:**",
         "generate:copyimages": "tsx ./lib/copy-images.ts",
@@ -69,32 +62,22 @@
         "twitter-api-v2": "^1.31.0"
     },
     "devDependencies": {
-        "@antfu/eslint-config": "10.0.0",
         "@dreamsicle.io/stylelint-config-tailwindcss": "1.3.2",
-        "@eslint/eslintrc": "^3.3.7",
         "@next/bundle-analyzer": "^16.5.1",
         "@tailwindcss/postcss": "4.3.5",
-        "@trivago/prettier-plugin-sort-imports": "^6.1.2",
         "@types/next-pwa": "^5.6.9",
         "@types/node": "^26.6.12",
         "@types/react": "^19.3.3",
         "@types/xml2js": "^0.4.14",
-        "@typescript-eslint/eslint-plugin": "^8.75.0",
-        "@typescript-eslint/parser": "^8.75.0",
         "commitizen": "^6.0.0",
-        "eslint": "^10.16.0",
-        "eslint-config-next": "^16.5.1",
-        "eslint-plugin-jsx-a11y": "^6.10.2",
-        "eslint-plugin-mdx": "^3.10.1",
-        "eslint-plugin-no-floating-promise": "^2.0.0",
-        "eslint-plugin-react": "^7.37.5",
-        "eslint-plugin-react-hooks": "7.1.1",
         "feed": "^6.0.0",
         "husky": "^9.1.7",
         "knip": "^6.55.0",
         "lint-staged": "^17.7.0",
         "npm-run-all": "^4.1.5",
-        "prettier": "^3.10.2",
+        "oxfmt": "^0.82.0",
+        "oxlint": "^1.97.0",
+        "oxlint-tsgolint": "^7.0.2009",
         "spellchecker-cli": "7.0.6",
         "stylelint": "18.2.0",
         "stylelint-config-standard": "41.1.0",
@@ -104,12 +87,17 @@
         "webpack": "5.113.0",
         "xml2js": "0.6.2"
     },
-    "husky": {
-        "hooks": {
-            "pre-commit": "lint-staged"
-        },
-        "lint-staged": {
-            "*": "bun run lint:fix"
-        }
+    "lint-staged": {
+        "*.{js,jsx,ts,tsx}": [
+            "oxlint --fix",
+            "oxfmt --write"
+        ],
+        "*.{json,jsonc,md,mdx,yaml,yml}": "oxfmt --write"
+    },
+    "engines": {
+        "bun": ">= 1.2.4",
+        "node": ">=24.0.0",
+        "npm": "please use bun",
+        "yarn": "please use bun"
     }
 }

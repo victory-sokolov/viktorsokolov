@@ -1,8 +1,12 @@
 import React from "react";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { getPostBySlug } from "@/common/posts";
 import { getTipBySlug } from "@/common/tips";
+
+import type * as BlogPage from "../src/app/blog/[id]/page";
+import type * as TipPage from "../src/app/tips/[id]/page";
 
 let currentPathname = "/blog/solid-principles-in-action";
 
@@ -11,7 +15,8 @@ vi.mock("next/dynamic", () => ({
 }));
 
 vi.mock("next/image", () => ({
-    default: (props: React.ImgHTMLAttributes<HTMLImageElement>) => React.createElement("img", props),
+    default: (props: React.ImgHTMLAttributes<HTMLImageElement>) =>
+        React.createElement("img", props),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -33,16 +38,23 @@ vi.mock("@/components/Seo/JsonLd", () => ({
 const blogSlug = "solid-principles-in-action";
 const tipSlug = "delete-all-your-node_modules-venv-and-vendor-folders-periodically";
 
-let blogPageModule: typeof import("../src/app/blog/[id]/page");
-let tipPageModule: typeof import("../src/app/tips/[id]/page");
+let blogPageModule: typeof BlogPage;
+let tipPageModule: typeof TipPage;
 let blogPost: NonNullable<Awaited<ReturnType<typeof getPostBySlug>>>;
 let tipPost: NonNullable<Awaited<ReturnType<typeof getTipBySlug>>>;
 
 beforeAll(async () => {
     blogPageModule = await import("../src/app/blog/[id]/page");
     tipPageModule = await import("../src/app/tips/[id]/page");
-    blogPost = (await getPostBySlug(blogSlug)) as NonNullable<Awaited<ReturnType<typeof getPostBySlug>>>;
-    tipPost = (await getTipBySlug(tipSlug)) as NonNullable<Awaited<ReturnType<typeof getTipBySlug>>>;
+
+    const post = await getPostBySlug(blogSlug);
+    if (!post) throw new Error(`Expected blog post "${blogSlug}" to exist`);
+
+    const tip = await getTipBySlug(tipSlug);
+    if (!tip) throw new Error(`Expected tip "${tipSlug}" to exist`);
+
+    blogPost = post;
+    tipPost = tip;
 });
 
 beforeEach(() => {
@@ -76,7 +88,9 @@ describe("content route pages", () => {
         expect(html).toContain(blogPost.currentPost.frontmatter.featureImage!);
         expect(jsonLdCalls).toHaveLength(1);
         expect(jsonLdCalls[0].data.url).toBe(`https://viktorsokolov.com/blog/${blogSlug}`);
-        expect(jsonLdCalls[0].data.image).toBe(`https://viktorsokolov.com${blogPost.currentPost.frontmatter.featureImage}`);
+        expect(jsonLdCalls[0].data.image).toBe(
+            `https://viktorsokolov.com${blogPost.currentPost.frontmatter.featureImage}`,
+        );
     });
 
     it("builds tip metadata from the real tip content", async () => {
@@ -102,7 +116,9 @@ describe("content route pages", () => {
         expect(html).toContain("Embedded Substack email subscription form");
         expect(jsonLdCalls).toHaveLength(1);
         expect(jsonLdCalls[0].data.url).toBe(`https://viktorsokolov.com/tips/${tipSlug}`);
-        expect(jsonLdCalls[0].data.image).toBe(`https://viktorsokolov.com${tipPost.currentPost.frontmatter.featureImage}`);
+        expect(jsonLdCalls[0].data.image).toBe(
+            `https://viktorsokolov.com${tipPost.currentPost.frontmatter.featureImage}`,
+        );
     });
 
     it("returns a 404 signal when the requested post does not exist", async () => {

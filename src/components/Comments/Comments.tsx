@@ -14,13 +14,14 @@ export const Comments: React.FC = () => {
         commentScript.setAttribute("id", "utterances");
         commentScript.setAttribute("theme", "github-light");
         commentScript.setAttribute("crossorigin", "anonymous");
-        commentScript.onload = () => {
+        const handleLoad = () => {
             const comments = document.getElementById("comments-container");
             if (comments && comments.children[1]) {
                 // @ts-expect-error ignore type
                 comments.children[1].style.display = "none";
             }
         };
+        commentScript.addEventListener("load", handleLoad);
         commentScript.async = true;
         if (commentBox.current) {
             commentBox.current.appendChild(commentScript);

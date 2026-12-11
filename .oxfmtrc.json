@@ -1,0 +1,26 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "printWidth": 100,
+    "tabWidth": 4,
+    "arrowParens": "avoid",
+    "semi": true,
+    "bracketSpacing": true,
+    "singleQuote": false,
+    "sortImports": true,
+    "ignorePatterns": [
+        "**/next-env.d.ts",
+        "**/*.lock",
+        "**/bun.lock",
+        ".next/**",
+        ".vercel/**",
+        "out/**",
+        "coverage/**",
+        "content/**",
+        "**/*.css",
+        "public/rss.xml",
+        "public/atom.xml",
+        "public/feed.json",
+        "public/sitemap.xml",
+        "public/sitemap-0.xml"
+    ]
+}

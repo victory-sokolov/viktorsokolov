@@ -1,6 +1,9 @@
 import Link from "next/link";
+
 import { config } from "@/common/appconfig";
 import SocialMedia from "@/components/Social";
+
+const currentYear = new Date().getFullYear();
 
 export const Footer: React.FC = () => {
     return (
@@ -15,12 +18,7 @@ export const Footer: React.FC = () => {
 
             <SocialMedia justify="center" />
             <p className="text-base text-[rgb(var(--color-text-primary))] opacity-90">
-                &copy;
-                {" "}
-                {new Date().getFullYear()}
-                . Developed by
-                {" "}
-                {config.author}
+                &copy; {currentYear}. Developed by {config.author}
             </p>
         </footer>
     );

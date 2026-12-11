@@ -1,12 +1,20 @@
-import { calculateReadTime } from "@/common/readTime";
-import type { PostFrontmatter } from "@/types/Post";
-import { slugify, toLongDate } from "@vsokolov/utils";
-import matter from "gray-matter";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
-import { getPostData, parseTags, sortPostByDate, tagToSlug } from "./content-utils";
+import { slugify, toLongDate } from "@vsokolov/utils";
+import matter from "gray-matter";
+
+import { calculateReadTime } from "@/common/readTime";
+import type { PostFrontmatter } from "@/types/Post";
+
+import {
+    getPostData,
+    isPostFrontmatter,
+    parseTags,
+    sortPostByDate,
+    tagToSlug,
+} from "./content-utils";
 
 export const getAllPosts = async (): Promise<PostFrontmatter[]> => {
     const contentPath = "content/posts";
@@ -14,35 +22,40 @@ export const getAllPosts = async (): Promise<PostFrontmatter[]> => {
     const postData = await fs.promises.readdir(articlePath);
     const filteredPostData = postData.filter(file => !file.startsWith("."));
 
-    const posts = filteredPostData
-        .map(async postSlug => {
-            const filePath = `${articlePath}/${postSlug}/${postSlug}.mdx`;
-            const file = matter.read(filePath);
-            const post = file.data as PostFrontmatter;
-            const slug = slugify(postSlug);
-            const imgPath = post.featureImage ? `/posts/${slug}/${post.featureImage}` : undefined;
-            const lastModified = fs.statSync(filePath).mtime.toString();
-            const tags = parseTags(post.tags);
+    const posts = filteredPostData.map(async (postSlug): Promise<PostFrontmatter | undefined> => {
+        const filePath = `${articlePath}/${postSlug}/${postSlug}.mdx`;
+        const file = matter.read(filePath);
+        const post = file.data;
+        if (!isPostFrontmatter(post)) {
+            throw new Error(`Invalid frontmatter in ${filePath}`);
+        }
+        const slug = slugify(postSlug);
+        const imgPath = post.featureImage ? `/posts/${slug}/${post.featureImage}` : undefined;
+        const lastModified = fs.statSync(filePath).mtime.toString();
+        const tags = parseTags(post.tags);
 
-            if (post.published) {
-                return {
-                    title: post.title,
-                    description: post.description,
-                    tags,
-                    published: post.published,
-                    content: file.content,
-                    date: toLongDate(post.date),
-                    lastModified,
-                    slug,
-                    excerpt: `${file.content.substring(0, 150)}...`,
-                    featureImage: imgPath,
-                    readTime: calculateReadTime(file.content),
-                };
-            }
-        })
-        .filter(Boolean);
+        if (post.published) {
+            return {
+                title: post.title,
+                description: post.description,
+                tags,
+                published: post.published,
+                content: file.content,
+                date: toLongDate(post.date),
+                lastModified,
+                slug,
+                excerpt: `${file.content.substring(0, 150)}...`,
+                featureImage: imgPath,
+                readTime: calculateReadTime(file.content),
+            };
+        }
 
-    const allPosts = (await Promise.all(posts)).filter(Boolean) as PostFrontmatter[];
+        return undefined;
+    });
+
+    const allPosts = (await Promise.all(posts)).filter(
+        (post): post is PostFrontmatter => post !== undefined,
+    );
     const sortedPosts = sortPostByDate(allPosts);
     return JSON.parse(JSON.stringify(sortedPosts));
 };

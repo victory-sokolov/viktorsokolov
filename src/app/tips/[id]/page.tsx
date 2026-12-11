@@ -1,3 +1,7 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next/types";
+import Balancer from "react-wrap-balancer";
+
 import { config } from "@/common/appconfig";
 import { buildCanonicalUrl, generatePostMetadata } from "@/common/metadata";
 import { getTipBySlug } from "@/common/tips";
@@ -8,9 +12,6 @@ import { JsonLd } from "@/components/Seo/JsonLd";
 import TagList from "@/components/Tags";
 import { POST_TYPE } from "@/types/enums";
 import type { PageParams } from "@/types/types";
-import type { Metadata } from "next/types";
-import { notFound } from "next/navigation";
-import Balancer from "react-wrap-balancer";
 
 export async function generateMetadata({
     params,
@@ -36,7 +37,6 @@ export default async function TipPage({ params }: { params: Promise<PageParams> 
     } = post;
 
     const date = frontmatter.date;
-    const tags = frontmatter.tags || [];
 
     return (
         <article className="relative mx-auto mt-[2rem] leading-8 max-sm:relative max-sm:bottom-0 max-sm:max-w-full max-sm:bg-none max-sm:p-0 max-sm:shadow-none">
@@ -64,7 +64,7 @@ export default async function TipPage({ params }: { params: Promise<PageParams> 
             <h1 className="section-title mb-6">
                 <Balancer>{frontmatter.title}</Balancer>
             </h1>
-            <TagList tags={tags} linkBase="/blog/tag" className="mb-8" />
+            <TagList tags={frontmatter.tags} linkBase="/blog/tag" className="mb-8" />
             <MdxRemote source={mdxSource} />
             <NextNPrevious next={nextPost} prev={previousPost} postType={POST_TYPE.TIP} />
             <NewsLetterForm />

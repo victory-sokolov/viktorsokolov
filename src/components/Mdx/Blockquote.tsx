@@ -1,5 +1,6 @@
-import type { ReactProps } from "@/types/types";
 import { BiInfoCircle } from "react-icons/bi";
+
+import type { ReactProps } from "@/types/types";
 
 export const Blockquote = ({ children }: ReactProps) => {
     return (

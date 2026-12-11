@@ -1,12 +1,14 @@
-import type { PostFrontmatter, TipFrontmatter } from "@/types/Post";
 import { writeFileSync } from "node:fs";
 import process from "node:process";
+
 import { Feed } from "feed";
 import { remark } from "remark";
 import remarkHtml from "remark-html";
+
 import { config } from "@/common/appconfig";
 import { getAllPosts } from "@/common/posts";
 import { getAllTips } from "@/common/tips";
+import type { PostFrontmatter, TipFrontmatter } from "@/types/Post";
 
 async function markdownToHtml(markdown: string) {
     const result = await remark().use(remarkHtml).process(markdown);
@@ -55,7 +57,7 @@ export default (async () => {
     const postPromise = posts.map(async (post: PostFrontmatter) => {
         const content = await markdownToHtml(post.content);
         const url = `${baseUrl}/blog/${post.slug}`;
-        const date = updateTimeToCurrent(post.date);
+        const itemDate = updateTimeToCurrent(post.date);
 
         feed.addItem({
             title: post.title,
@@ -65,14 +67,14 @@ export default (async () => {
             content,
             author: [author],
             contributor: [author],
-            date,
+            date: itemDate,
         });
     });
 
     const tipPromise = tips.map(async (tip: TipFrontmatter) => {
         const content = await markdownToHtml(tip.content);
         const url = `${baseUrl}/tips/${tip.slug}`;
-        const date = updateTimeToCurrent(tip.date);
+        const itemDate = updateTimeToCurrent(tip.date);
 
         feed.addItem({
             title: tip.title,
@@ -82,7 +84,7 @@ export default (async () => {
             content,
             author: [author],
             contributor: [author],
-            date,
+            date: itemDate,
         });
     });
 

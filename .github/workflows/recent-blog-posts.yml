@@ -2,7 +2,7 @@ name: Fetch recent blog posts
 on:
     workflow_dispatch:
     schedule:
-        - cron: '* */24 * * *'
+        - cron: "* */24 * * *"
 
 env:
     TWITTER_TIMELINE_ID: ${{ secrets.TWITTER_TIMELINE_ID }}
