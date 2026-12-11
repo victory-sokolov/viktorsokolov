@@ -6,10 +6,12 @@ type HeadingProps = ComponentPropsWithoutRef<"h1"> & {
     children?: ReactNode;
 };
 
+type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
 const createHeading =
-    (level: number) =>
+    (level: HeadingLevel) =>
     ({ id, children, ...rest }: HeadingProps) => {
-        const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+        const Tag: `h${HeadingLevel}` = `h${level}`;
         return (
             <Link href={`#${id ?? ""}`}>
                 <Tag id={id} {...rest} className="anchor">

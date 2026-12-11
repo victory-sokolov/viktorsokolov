@@ -46,12 +46,15 @@ let tipPost: NonNullable<Awaited<ReturnType<typeof getTipBySlug>>>;
 beforeAll(async () => {
     blogPageModule = await import("../src/app/blog/[id]/page");
     tipPageModule = await import("../src/app/tips/[id]/page");
-    blogPost = (await getPostBySlug(blogSlug)) as NonNullable<
-        Awaited<ReturnType<typeof getPostBySlug>>
-    >;
-    tipPost = (await getTipBySlug(tipSlug)) as NonNullable<
-        Awaited<ReturnType<typeof getTipBySlug>>
-    >;
+
+    const post = await getPostBySlug(blogSlug);
+    if (!post) throw new Error(`Expected blog post "${blogSlug}" to exist`);
+
+    const tip = await getTipBySlug(tipSlug);
+    if (!tip) throw new Error(`Expected tip "${tipSlug}" to exist`);
+
+    blogPost = post;
+    tipPost = tip;
 });
 
 beforeEach(() => {

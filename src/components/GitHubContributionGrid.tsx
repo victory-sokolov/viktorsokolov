@@ -37,14 +37,14 @@ function ContributionDay({
     onHideTooltip: () => void;
 }) {
     const handlePointerMove = useCallback(
-        (event: PointerEvent<HTMLSpanElement>) => {
+        (event: PointerEvent<HTMLTableCellElement>) => {
             if (event.pointerType !== "touch") onShowTooltip(day, event.clientX, event.clientY);
         },
         [day, onShowTooltip],
     );
 
     const handleFocus = useCallback(
-        (event: FocusEvent<HTMLSpanElement>) => {
+        (event: FocusEvent<HTMLTableCellElement>) => {
             const bounds = event.currentTarget.getBoundingClientRect();
             onShowTooltip(day, bounds.left + bounds.width / 2, bounds.top);
         },
@@ -52,7 +52,7 @@ function ContributionDay({
     );
 
     return (
-        <span
+        <td
             tabIndex={0}
             className={`github-contributions-day level-${day.level}`}
             aria-label={`${day.count} contributions on ${formatFullDate(day.date)}`}
@@ -83,20 +83,22 @@ export default function GitHubContributionGrid({ weeks }: { weeks: Contribution[
 
     return (
         <div className="github-contributions-chart">
-            <div className="github-contributions-weeks">
-                {weeks.map(week => (
-                    <div className="github-contributions-week" key={week[0].date}>
-                        {week.map(day => (
-                            <ContributionDay
-                                key={day.date}
-                                day={day}
-                                onShowTooltip={showTooltip}
-                                onHideTooltip={hideTooltip}
-                            />
-                        ))}
-                    </div>
-                ))}
-            </div>
+            <table className="github-contributions-weeks" aria-label="Daily contributions">
+                <tbody>
+                    {weeks.map(week => (
+                        <tr className="github-contributions-week" key={week[0].date}>
+                            {week.map(day => (
+                                <ContributionDay
+                                    key={day.date}
+                                    day={day}
+                                    onShowTooltip={showTooltip}
+                                    onHideTooltip={hideTooltip}
+                                />
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
             <p className="sr-only" aria-live="polite" aria-atomic="true">
                 {activeDay &&
                     `${activeDay.count} contributions on ${formatFullDate(activeDay.date)}`}

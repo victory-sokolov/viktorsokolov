@@ -13,22 +13,24 @@ type MDXComponentsProp = {
     [key: string]: React.ComponentType<any>;
 };
 
-const CustomLink = ({ href, children }: { href: Route | string; children: React.ReactNode }) => {
-    const isExternal =
-        typeof href === "string" && (href.startsWith("http") || href.startsWith("//"));
+const isExternalLink = (href: string) => href.startsWith("http") || href.startsWith("//");
 
-    if (isExternal) {
+const isAppRoute = (href: string | undefined): href is Route =>
+    typeof href === "string" && !isExternalLink(href);
+
+const CustomLink = ({ href, children }: { href?: string; children: React.ReactNode }) => {
+    if (isAppRoute(href)) {
         return (
-            <a href={href} target="_blank" rel="noopener noreferrer" className="mdx-link">
+            <Link href={href} className="mdx-link">
                 {children}
-            </a>
+            </Link>
         );
     }
 
     return (
-        <Link href={href as Route} className="mdx-link">
+        <a href={href} target="_blank" rel="noopener noreferrer" className="mdx-link">
             {children}
-        </Link>
+        </a>
     );
 };
 

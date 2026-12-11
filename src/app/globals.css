@@ -715,6 +715,10 @@ h2 {
   flex: 0 0 auto;
 }
 
+.github-contributions-weeks > tbody {
+  display: contents;
+}
+
 .github-contributions-week {
   display: grid;
   grid-template-rows: repeat(7, 1.2rem);

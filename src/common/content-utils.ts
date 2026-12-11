@@ -9,6 +9,18 @@ import type { PostFrontmatter, PostType, TipFrontmatter } from "@/types/Post";
 
 const TAG_SPLIT_REGEX = /[, ]+/;
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null;
+
+export const isPostFrontmatter = (data: unknown): data is PostFrontmatter =>
+    isRecord(data) &&
+    typeof data.title === "string" &&
+    typeof data.description === "string" &&
+    typeof data.published === "boolean";
+
+export const isTipFrontmatter = (data: unknown): data is TipFrontmatter =>
+    isRecord(data) && typeof data.title === "string" && typeof data.description === "string";
+
 export const getSerializedContent = async (content: string) => {
     const options = {
         mdxOptions: {

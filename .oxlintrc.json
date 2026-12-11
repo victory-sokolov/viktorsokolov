@@ -39,11 +39,7 @@
         "react-perf/jsx-no-new-object-as-prop": "off",
         "react/react-in-jsx-scope": "off",
         "promise/avoid-new": "off",
-        "jsx-a11y/no-noninteractive-tabindex": "off",
-        "typescript/no-unsafe-type-assertion": "off",
-        "typescript/no-redundant-type-constituents": "off",
-        "typescript/no-base-to-string": "warn",
-        "typescript/restrict-template-expressions": "off"
+        "typescript/no-base-to-string": "warn"
     },
     "ignorePatterns": [
         "node_modules/**",
