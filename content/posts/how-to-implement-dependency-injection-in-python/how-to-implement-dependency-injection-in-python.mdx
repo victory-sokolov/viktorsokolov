@@ -1,52 +1,48 @@
 ---
-title: How to implement  Dependency Injection in Python
-description: How to implement Dependency Injection in Python.
+title: How to Implement Dependency Injection in Python
+description: Learn how to use dependency injection in Python to make components easier to test and maintain.
 date: 2022-12-01
 featureImage: python-dependency-injection.png
 tags: Python
 published: true
 ---
 
-Dependency Injection is a well know Design pattern that is being used in Object-Oriented Programming (OOP). It helps to achieve loose coupling inside the component.
+Dependency injection (DI) is a design pattern that helps reduce coupling between components. It makes dependencies explicit, which can make code easier to test, extend, and maintain.
 
-Before understanding what is Dependency injection, let's define what is Dependency.
-**Dependency** - a class, component, or another library that is required to fulfill the complete functionality of a program. As an example, you may use some library-like `request`. The requests library is relying on other packages for full-fledged work.
+Before looking at dependency injection in practice, let's define two terms.
+**Dependency** — a component, function, or library that another part of a program needs to do its work. For example, a service that makes HTTP requests may depend on the `requests` library.
 
-**Injection** - means passing some unit like function or object as an argument.
+**Injection** — providing a dependency from outside the component rather than having the component create it internally.
 
-Now let's identify what is Dependency Injection.
-
-**Dependency Injection** (DI) - is a design pattern that allows passing an object to a class that requires it. Usually, we inject some kind of Service a.k.a a class that contains some business logic. A dependent object is created outside the class and passed to a constructor.
+With dependency injection, the caller provides the required dependency. A common approach is to create a service outside a class and pass it to the constructor.
 
 ## **Forms of DI**
 
-Dependency injection has several forms of implementation.
+There are several ways to provide dependencies:
 
--   Constructor injection is a common form of DI that is being used. Dependency is being passed to a constructor of a particular object.
--   Method injection. Dependency is being passed to a method as an argument.
--   Setter injection is appropriate for optional dependencies. Dependency is passed via the setter function.
+-   Constructor injection: pass the dependency to the object's constructor.
+-   Method injection: pass the dependency as an argument to a method.
+-   Setter injection: provide the dependency through a setter, which can be useful for optional dependencies.
 
 ## **Advantages of Dependency Injection**
 
--   Allows replacing the original object with mock objects for testing purposes;
--   High cohesion, low coupling. Allows creating components more reusable and independent;
--   Easier to maintain the codebase and introduce new changes;
--   Classes are more extendable that rely on abstraction instead of implementation
+-   Makes it easier to replace real dependencies with test doubles.
+-   Encourages loosely coupled, reusable components.
+-   Simplifies maintenance and changes to implementations.
+-   Helps components depend on abstractions rather than concrete implementations.
 
 ## **Types of dependencies**
 
 <br />
 ### **Inheritance**
 
-**Inheritance** - defines an is-a relationship. Is-a relationship is considered the strongest dependency relationship between objects. Inheritance introduces high coupling between two objects that is hard to remove.
-
-Your subclasses are using all defined methods and attributes from a superclass. In case of some changes are introduced in the superclass that leads to changes in all subclasses.
+**Inheritance** describes an is-a relationship. A subclass relies on the behavior and contract of its superclass, so changes to the superclass can affect its subclasses.
 
 ### **Composition**
 
-**Composition -** defines the `has-a` relationship between objects. It allows the creation of a composed object by combining objects of other types.
+**Composition** describes a has-a relationship: an object uses other objects to provide part of its behavior.
 
-Now let’s build a small API wrapper for [jsonplaceholder](https://jsonplaceholder.typicode.com/) to fetch a list of todos. First of all, we will define a `HttpClient` class that will have a request method for making `POST` or `GET` requests. Let's see the example below.
+Now let’s build a small API wrapper for [jsonplaceholder](https://jsonplaceholder.typicode.com/) to fetch a list of todos. First, we'll define an `HttpClient` class with a method for making `POST` and `GET` requests.
 
 `client.py`
 
@@ -83,9 +79,9 @@ class HttpClient:
 
 Here `HttpClient` is a service.
 
-**Service** - is a class that contains some business logic of your application.
+A service encapsulates a particular capability or piece of application logic.
 
-We will create an instance of `HttpClient` inside the `__init__` and call a request method of that client to make a Get request.
+We'll create an instance of `HttpClient` inside `__init__` and call its request method to make a GET request.
 
 Now let's create `task_composition.py` file that will use our `HttpClient` and fetch todos.
 
@@ -105,10 +101,9 @@ task = Task()
 todos = task.fetch_todos()
 ```
 
-Our `Task` class is composed of `HttpClient` class. This removes high coupling between our classes and makes them more flexible.
+Our `Task` class uses composition to delegate HTTP requests to `HttpClient`. However, it still creates that concrete dependency itself.
 
-Still, we have some hardcoded dependencies in our Task class. If at some point, we decide to make changes to the HttClient. We decided to add some arguments to the initializer, in this case, we will have to make changes to the Task class.
-To make our Task class more flexible, we can instantiate HttClient class from outside of our Task class and pass its instance to the **init**. Let’s have a look at a new example.
+If the `HttpClient` constructor changes, we may need to update `Task` as well. To make `Task` more flexible, we can create the client outside the class and pass it into `__init__`.
 
 `task.py`
 
@@ -128,26 +123,26 @@ task = Task(client=client)
 todos = task.fetch_todos()
 ```
 
-Now `Task` class receives our `HttpClient` outside of the class and can be easily tested by replacing real `HttpClient` with some mock object or with another client implementation.
-This example is not ideal and now we have to remember to manually create and pass our dependency every time any class needs it. To solve this problem we can use something called Dependency Injection Container.
+Now `Task` receives its `HttpClient` from outside the class. In tests, we can replace the real client with a mock or another compatible implementation.
+Manual injection works well for small applications. When the number of dependencies grows, a dependency injection container can simplify the process of assembling objects.
 
 ## DI Container
 
-DI Container is an object that keeps track of dependencies. The container handles creating instances of a class and configures objects. The container uses a factory pattern for creating instances of the dependent object and allows us to inject them into our class.
+A DI container centralizes the configuration and creation of dependencies. It can assemble objects and manage their lifetimes according to the providers you configure.
 
-From now on we don’t need to know how to create and inject dependencies, the container will take care of that for us.
+Once configured, the container handles object assembly for us.
 
-DI Container is very useful when you need to provide lots of dependencies to a class and doing it manually can be a tedious task.
+This is particularly useful in larger applications where assembling many dependencies manually becomes repetitive.
 
-## **Implementing DI with injector library**
+## Implementing DI with Dependency Injector
 
-Now we will try to modify the above code to use [dependency injector](https://github.com/ets-labs/python-dependency-injector) library.
+Let's adapt the previous example to use the [dependency injector](https://github.com/ets-labs/python-dependency-injector) library.
 
 We will need to understand two key features: container and provider.
 
-The provider is responsible for how an object will be accessed.
+A provider defines how an object is created or obtained.
 
-The container is a collection of our providers.
+A container groups the providers and their configuration.
 
 Now, let's change our existing example. We will configure and create the `HttpClient` object with the dependency injector. Our `Task` class stays the same, but we introduce a new `Container` class to assemble the Task class.
 
@@ -190,5 +185,4 @@ Now we can instantiate the Task class without creating and passing `HttpClient` 
 
 ## Conclusion
 
-I hope you found it useful. Let's summarize what we learned.
-Use Dependency Injection whenever you need to achieve decoupling, reusability, and testability. You are not required to use classes to use Dependency Injection. It can be used with functions as well, but the concept stays the same. You pass some dependency that must be defined outside of the function.
+Dependency injection makes dependencies explicit and helps separate object creation from application behavior. Start with manual injection, and consider a container when wiring becomes complex. The pattern works with functions as well as classes: accept the dependency as an argument instead of constructing it internally.

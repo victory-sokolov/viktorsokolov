@@ -10,10 +10,10 @@ export const Hero: React.FC = () => {
                 <span className="wavy ml-2">👋</span>
             </h1>
             <p className="lead-relaxed mb-6">
-                I'm a Software Engineer mainly working with Python, Node, TypeScript and React.
-                Sharing my learnings and building products in public.
+                I&apos;m a software engineer working mainly with Python, Node.js, TypeScript, and React.
+                I share what I learn about software development and build products in public.
             </p>
-            <p className="lead mb-6">Follow me on other platforms:</p>
+            <p className="lead mb-6">Find me online:</p>
             <SocialMedia size={24} />
         </section>
     );

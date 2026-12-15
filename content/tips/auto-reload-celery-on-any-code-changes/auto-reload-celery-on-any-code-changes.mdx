@@ -1,12 +1,14 @@
 ---
 tweetUrl: https://twitter.com/victorysokolov/status/1530853575525539842
-title: Auto reload Celery on any code changes
+title: Automatically reload Celery when Python code changes
 description: Auto-restart Celery on Python code changes with watchdog and watchmedo after --autoreload was deprecated.
 slug: auto-reload-celery-on-any-code-changes
 date: 2022-05-29T10:08:28.000Z
 featureImage: auto-reload-celery-on-any-code-changes.jpg
 tags: Python
 ---
+
+During local development, use Watchdog's `watchmedo` command to restart a Celery worker when Python files change. Install Watchdog first if it is not already available.
 
 ```python
 watchmedo auto-restart
