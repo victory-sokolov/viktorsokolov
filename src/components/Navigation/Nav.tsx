@@ -3,7 +3,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useCallback, useState } from "react";
+import React, { Suspense, useCallback, useState } from "react";
 
 import { ScrollIndicator } from "@/components/ScrollIndicator";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -26,9 +26,10 @@ const navLinks: NavLink[] = [
     { href: "/tips", label: "Tips" },
 ];
 
+const desktopLinksFallback = <DesktopLinks />;
+
 export const Nav: React.FC<Props> = ({ isSticky }) => {
     const [isOpen, setIsOpen] = useState(false);
-    const pathname = usePathname();
 
     const toggleMenu = useCallback(() => {
         setIsOpen(open => !open);
@@ -86,23 +87,9 @@ export const Nav: React.FC<Props> = ({ isSticky }) => {
 
                         {/* Desktop Navigation */}
                         <div className="hidden items-center sm:flex">
-                            <div className="flex space-x-4">
-                                {navLinks.map(({ href, label, prefetch }) => (
-                                    <Link
-                                        key={href}
-                                        href={href}
-                                        prefetch={prefetch ?? false}
-                                        className={`nav-link ${
-                                            pathname === href
-                                                ? "nav-link-active"
-                                                : "nav-link-inactive hover-bg"
-                                        }`}
-                                        aria-current={pathname === href ? "page" : undefined}
-                                    >
-                                        {label}
-                                    </Link>
-                                ))}
-                            </div>
+                            <Suspense fallback={desktopLinksFallback}>
+                                <ActiveDesktopLinks />
+                            </Suspense>
                         </div>
 
                         {/* Theme Toggle */}
@@ -113,7 +100,11 @@ export const Nav: React.FC<Props> = ({ isSticky }) => {
                 </div>
 
                 {/* Mobile menu */}
-                {isOpen && <MobileMenu pathname={pathname} onNavigate={closeMenu} />}
+                {isOpen && (
+                    <Suspense fallback={null}>
+                        <MobileMenu onNavigate={closeMenu} />
+                    </Suspense>
+                )}
             </nav>
 
             {isSticky && !isOpen && <ScrollIndicator />}
@@ -121,7 +112,33 @@ export const Nav: React.FC<Props> = ({ isSticky }) => {
     );
 };
 
-function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
+function ActiveDesktopLinks() {
+    return <DesktopLinks pathname={usePathname()} />;
+}
+
+function DesktopLinks({ pathname }: { pathname?: string }) {
+    return (
+        <div className="flex space-x-4">
+            {navLinks.map(({ href, label, prefetch }) => (
+                <Link
+                    key={href}
+                    href={href}
+                    prefetch={prefetch ?? false}
+                    className={`nav-link ${
+                        pathname === href ? "nav-link-active" : "nav-link-inactive hover-bg"
+                    }`}
+                    aria-current={pathname === href ? "page" : undefined}
+                >
+                    {label}
+                </Link>
+            ))}
+        </div>
+    );
+}
+
+function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
+    const pathname = usePathname();
+
     return (
         <div className="sm:hidden">
             <div className="flex flex-col items-center space-y-1 px-2 pt-2 pb-3">

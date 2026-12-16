@@ -17,6 +17,8 @@ import {
 } from "./content-utils";
 
 export const getAllPosts = async (): Promise<PostFrontmatter[]> => {
+    "use cache";
+
     const contentPath = "content/posts";
     const articlePath = path.join(process.cwd(), contentPath);
     const postData = await fs.promises.readdir(articlePath);
@@ -66,6 +68,8 @@ export const getRecentPosts = async (amount = 3): Promise<PostFrontmatter[]> => 
 };
 
 export const getPostBySlug = async (slug: string) => {
+    "use cache";
+
     const posts = await getAllPosts();
     return getPostData(posts, slug);
 };

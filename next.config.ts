@@ -79,13 +79,14 @@ const config: NextConfig = {
     },
     typedRoutes: true,
     poweredByHeader: false,
+    cacheComponents: true,
+    partialPrefetching: true,
     experimental: {
         typedEnv: true,
         webVitalsAttribution: ["CLS", "LCP"],
-        useCache: true,
         serverSourceMaps: true,
         turbopackFileSystemCacheForDev: true,
-        optimizePackageImports: ["prism-react-renderer", "react-wrap-balancer"],
+        optimizePackageImports: ["prism-react-renderer"],
     },
     modularizeImports: {
         "react-icons": {

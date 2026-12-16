@@ -17,6 +17,8 @@ import {
 import { filterFolders } from "./utils";
 
 export const getAllTips = async (): Promise<TipFrontmatter[]> => {
+    "use cache";
+
     const twitterTipsPath = "content/tips";
     const tipsPath = path.join(process.cwd(), twitterTipsPath);
     const tipsData = await filterFolders(tipsPath);
@@ -46,6 +48,8 @@ export const getAllTips = async (): Promise<TipFrontmatter[]> => {
 };
 
 export const getTipBySlug = async (slug: string) => {
+    "use cache";
+
     const tips = await getAllTips();
     return getPostData(tips, slug);
 };
