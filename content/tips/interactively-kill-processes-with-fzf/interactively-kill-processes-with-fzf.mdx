@@ -8,9 +8,9 @@ tags: bash, fzf
 ---
 
 
-I was tired of the tedious process of running `ps aux | grep <process>` and then manually copying PIDs to kill processes.
+I was tired of running `ps aux | grep <process>` and manually copying process IDs whenever I needed to stop a process.
 
-This bash function lets you interactively search and kill processes using the fuzzy-finding power of **FZF**, with support for both regular processes and port-specific killing.
+This shell function uses fzf to search for and terminate processes interactively. It also lets you target processes listening on a specific port.
 
 **Here's the code to add to your shell config (e.g., `.bashrc` or `.zshrc`):**
 
@@ -86,8 +86,8 @@ kport()
 2. **Port-specific killing**: If you provide a port number as an argument, it filters the process list and kills processes listening on that specific port
 3. **Interactive mode**: Without arguments, shows a combined list of regular processes and listening ports via FZF
 4. **Process filtering**: Uses `ps aux` for regular processes and `lsof` for port-based processes, filtering out system processes
-5. **Smart display**: Shows PID, CPU%, MEM%, COMMAND, and PORT in a clean, columnated format
-6. **CPU sorting**: Sorts regular processes by CPU usage (highest first) for quick identification of resource hogs
+5. **Smart display**: Shows PID, CPU%, MEM%, COMMAND, and PORT in aligned columns
+6. **CPU sorting**: Sorts regular processes by CPU usage (highest first) to make resource-intensive processes easier to identify
 7. **FZF Integration**: Uses FZF for fuzzy searching with multi-select support (`-m` flag)
 8. **Unified killing**: Centralized process killing logic with consistent error handling and success messages
 

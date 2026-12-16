@@ -1,35 +1,33 @@
 ---
 title: "SOLID Principles in Action: Real-World Examples Using TypeScript"
-description: SOLID principles in TypeScript
+description: Learn the five SOLID design principles through practical TypeScript examples.
 date: 2022-12-10
 featureImage: solid-principles.png
 tags: TypeScript
 published: true
 ---
 
-SOLID is an acronym used in object-oriented design to achieve maintainable and reusable classes.
+SOLID is a set of five object-oriented design principles that help developers write maintainable, flexible, and reusable code. They are language-independent guidelines, not rules that every project must follow rigidly.
 
-The SOLID principle doesn't depend on any particular programming language. It is a principle that could and should be adopted into any medium-sized project.
-
-**SOLID** is 5 principles that stand for:
+**SOLID** stands for:
 
 -   **S**ingle-responsibility Principle
 -   **O**pen-Closed Principle
 -   **L**iskov Substitution Principle
 -   **I**nterface Segregation Principle
--   **D**ependency inversion Principle
+-   **D**ependency Inversion Principle
 
-We will look into each principle in detail with some practical examples using TypeScript. All below examples will use classes but the same applies to functions.
+We'll explore each principle through practical TypeScript examples. Although the examples use classes, many of the ideas also apply to functions and modules.
 
 By applying the SOLID principles, developers can achieve many benefits, including improved code readability, increased code reusability, and better software design and architecture. These principles provide a set of guidelines for creating maintainable, scalable, and flexible code.
 
-## Single Responsibility principle (SRP)
+## Single Responsibility Principle (SRP)
 
-As the name implies, class or function should have a single responsibility and only one reason to change.
+A class or module should have one reason to change: its responsibilities should serve a coherent purpose.
 
-This rule is very simple but often is violated the reason you find yourself in a situation where you don’t know to which class, a specific method belongs to. The benefits of following this rule result in better code readability, since it's easier to read and test simple small classes or methods.
+This principle is easy to understand but often difficult to apply. If you're unsure where a method belongs, it may be a sign that responsibilities are overlapping. Separating unrelated concerns can make code easier to read and test.
 
-Let's take a look at the incorrect example below
+Consider this example:
 
 ```typescript
 import { writeFile } from "fs";
@@ -67,9 +65,9 @@ class HttpClient {
 }
 ```
 
-In the above example, the `HttpClient` class is responsible for making HTTP requests, and writing files to disk. This violates the SRP, as the class is performing multiple unrelated tasks.
+In the above example, the `HttpClient` class is responsible for making HTTP requests and writing files to disk. This violates the SRP, as the class is performing multiple unrelated tasks.
 
-A better way to implement this class would be to split the different responsibilities into separate classes so each class can be responsible only for a single task.
+We can separate these responsibilities into two classes, each focused on its own concern.
 
 Here is an example of how the `HttpClient` class can be refactored to adhere to the SRP:
 
@@ -97,7 +95,7 @@ class HttpClient {
 }
 ```
 
-And now we will create a separate class for the `writeFile` method called `FileManager` that will be responsible for handling files
+Next, we'll move the `writeFile` method into a separate `FileManager` class.
 
 ```typescript
 class FileManager {
@@ -112,13 +110,13 @@ class FileManager {
 }
 ```
 
-If there is a new requirement for reading/deleting files we can add them to the related class `FileManager`
+If we later need to read or delete files, those operations belong in `FileManager` rather than `HttpClient`.
 
-## Open-closed principle (OCP)
+## Open-Closed Principle (OCP)
 
-The Open/Closed Principle states that a class should be open for extension but closed for modification. This means that the class should not be changed once it has been implemented, but it should provide a way for other developers to extend it by adding new methods
+The Open-Closed Principle states that software components should be open for extension but closed for modification. In practice, design stable interfaces so that new behavior can be added without repeatedly changing existing code. This does not mean that implemented classes must never change.
 
-We have an `Invoice` class that is responsible for saving invoice data to storage that was passed to the constructor
+Consider an `Invoice` class that saves invoice data using a storage implementation selected through its constructor.
 
 ```typescript
 class Invoice {
@@ -180,17 +178,15 @@ class Invoice {
 }
 ```
 
-Now when we are adding new persistence storage, we don’t have to modify our Invoice class, instead, we need to pass appropriate storage to the constructor that implements `PersistanceStorage` interface.
+When adding a new storage implementation, we no longer need to modify `Invoice`. Instead, we pass an implementation of the `PersistanceStorage` interface to its constructor.
 
-## Liskov Substitution (LS)
+## Liskov Substitution Principle (LSP)
 
-**LS** states that objects of a superclass should be replaceable with instances of a subclass. Subtype behavior should match base type behavior as defined in the base type specification.
-
-Subclasses should not change the behavior of our parent class.
+The Liskov Substitution Principle states that a subtype should be usable wherever its base type is expected without breaking the caller's assumptions. Subclasses can implement different behavior, provided they honor the base type's contract.
 
 Let’s create a base class called `Database` that represents a generic database, and two subclasses called `SQLiteDatabase` and `PostgresSQLDatabase`. The `Database` class has a method called `getData()` that is used to retrieve data from the database, and the `SQLiteDatabase` and `PostgresSQLDatabase` classes override this method to implement their versions of the `getData()` behavior.
 
-Let’s look at an example that breaks the **LS** principle
+Let’s look at an example that breaks the LSP
 
 ```typescript
 class Database {
@@ -225,7 +221,7 @@ let data = database.getData(); // This violates Liskov substitution
 
 The above example violates the **LS** principle since we accept that our child classes comply with the parent class API contract, to fix it we need to update `PostgresSQLDatabase` to return a list of data instead of a single entry.
 
-Here is the correct implementation of the **LS**
+Here's an implementation that respects the contract:
 
 ```typescript
 class Database {
@@ -252,9 +248,9 @@ class PostgresSQLDatabase extends Database {
 
 Now both of our classes can be used interchangeably.
 
-## Interface Segregation (IS)
+## Interface Segregation Principle (ISP)
 
-Interface Segregation means the principle states that many interfaces are better than one general-purpose interface and classes should not be forced to implement a function they do not need to use.
+The Interface Segregation Principle states that clients should not depend on methods they do not use. Prefer focused interfaces over large, general-purpose contracts.
 
 Let’s take as an example one of our previous Interfaces `PersistanceStorage` and slightly modify it
 
@@ -267,7 +263,7 @@ interface PersistanceStorage {
 }
 ```
 
-Now if we implement this interface on the `DatabaseManager` we will be forced to implement all methods, but `moveData` it is not directly related to the database. Let’s fix this and split our interface into two separate interfaces.
+If `DatabaseManager` implements this interface, it must implement every method, even though `moveData` is not relevant to it. We can fix this by splitting the contract into two interfaces.
 
 ```typescript
 interface PersistanceStorage {
@@ -287,11 +283,11 @@ The new interface `PersistanceFileStorage` implements all methods defined in `Pe
 class FileManager implements PersistanceFileStorage {}
 ```
 
-### Dependency Inversion
+## Dependency Inversion Principle (DIP)
 
-Software systems consist of modules, which we conditionally divide into low-level and high-level ones.
+Software systems often contain high-level business logic and low-level implementation details.
 
-Example of Low-level utilities:
+Examples of low-level utilities include:
 
 -   Database queries
 -   HTTP requests
@@ -384,4 +380,4 @@ In this example, the `UserRepository` depends on the `Database` interface rather
 
 ## Conclusion
 
-In conclusion, the SOLID principles are a set of guidelines for object-oriented design that can help developers create maintainable, reusable, and scalable code. By applying the SOLID principles in their TypeScript projects, developers can create high-quality code that is well-suited to meet the needs and requirements of their users.
+SOLID provides a vocabulary for reasoning about responsibilities, extension, substitution, interfaces, and dependencies. Use these principles where they simplify changes and testing, rather than introducing abstractions for their own sake.

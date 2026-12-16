@@ -1,6 +1,6 @@
 ---
-title: Interactively run npm script with FZF
-description: Interactively search and run package manager scripts using FZF
+title: Run package scripts interactively with fzf
+description: Search and run package manager scripts from the terminal using fzf.
 slug: interactively-run-npm-script-with-fzf
 date: 2026-01-17
 featureImage: interactively-run-npm-script-with-fzf.png
@@ -8,15 +8,15 @@ tags: bash, fzf
 ---
 
 
-## Tired of long npm script names? Run them interactively with FZF
+## Find and run scripts from the terminal
 
 I was tired of typing out long `npm run` commands or constantly checking `package.json`.
 
-These bash functions let you interactively search and run your package manager scripts using the fuzzy-finding power of **FZF**.
+These shell functions let you search and run package scripts using fzf, without memorizing script names.
 
 **Here's the code to add to your shell config (e.g., `.bashrc` or `.zshrc`):**
 
-First, we will add a Bash function that determines the package manager the current project is using:
+First, add a function that detects the project's package manager by checking its lockfile:
 
 ```zsh
 p() # Determine package manager and run command with it
@@ -52,6 +52,6 @@ nrs() {
 }
 ```
 
-Now, just type `nrs` to pop up a searchable list of all your scripts. Find what you need instantly and boost your command-line productivity.
+Run `nrs` to open a searchable list of scripts from your project's `package.json`. Select a script to run it with the detected package manager.
 
 <img src="/tips/interactively-run-npm-script-with-fzf/fzf-npm-run-script.gif" alt="FZF npm script runner in action" width={800} height={450} />
