@@ -68,7 +68,7 @@
         "@types/node": "^26.6.12",
         "@types/react": "^19.3.3",
         "@types/xml2js": "^0.4.14",
-        "commitizen": "^6.0.0",
+        "commitizen": "^6.0.2",
         "feed": "^6.0.0",
         "husky": "^9.1.7",
         "knip": "^6.55.0",
