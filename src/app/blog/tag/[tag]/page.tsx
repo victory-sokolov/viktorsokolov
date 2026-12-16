@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Balancer from "react-wrap-balancer";
 
 import { tagToSlug } from "@/common/content-utils";
 import { buildCanonicalAlternates } from "@/common/metadata";
@@ -16,6 +15,8 @@ const formatTagLabel = (tagSlug: string): string =>
 type TagPageProps = {
     params: Promise<{ tag: string }>;
 };
+
+export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
     const [postTags, tipTags] = await Promise.all([getAllPostTags(), getAllTipTags()]);
@@ -46,9 +47,7 @@ export default async function TagPage({ params }: TagPageProps) {
     return (
         <div className="w-full">
             <div className="section-header">
-                <h1 className="section-title mb-4">
-                    <Balancer>Posts tagged #{tagLabel}</Balancer>
-                </h1>
+                <h1 className="section-title mb-4 text-balance">Posts tagged #{tagLabel}</h1>
                 <h2 className="text-xl md:text-2xl">
                     {articleCount} {articleLabel}
                 </h2>

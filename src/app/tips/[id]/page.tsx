@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
-import Balancer from "react-wrap-balancer";
 
 import { config } from "@/common/appconfig";
 import { buildCanonicalUrl, generatePostMetadata } from "@/common/metadata";
-import { getTipBySlug } from "@/common/tips";
+import { getAllTips, getTipBySlug } from "@/common/tips";
 import { MdxRemote } from "@/components/Mdx";
 import NewsLetterForm from "@/components/NewsLetter";
 import NextNPrevious from "@/components/NextNPrevious";
@@ -12,6 +11,13 @@ import { JsonLd } from "@/components/Seo/JsonLd";
 import TagList from "@/components/Tags";
 import { POST_TYPE } from "@/types/enums";
 import type { PageParams } from "@/types/types";
+
+export const ensureStatic = "navigation";
+
+export async function generateStaticParams() {
+    const tips = await getAllTips();
+    return tips.map(({ slug }) => ({ id: slug }));
+}
 
 export async function generateMetadata({
     params,
@@ -61,9 +67,7 @@ export default async function TipPage({ params }: { params: Promise<PageParams> 
                         : {}),
                 }}
             />
-            <h1 className="section-title mb-6">
-                <Balancer>{frontmatter.title}</Balancer>
-            </h1>
+            <h1 className="section-title mb-6 text-balance">{frontmatter.title}</h1>
             <TagList tags={frontmatter.tags} linkBase="/blog/tag" className="mb-8" />
             <MdxRemote source={mdxSource} />
             <NextNPrevious next={nextPost} prev={previousPost} postType={POST_TYPE.TIP} />

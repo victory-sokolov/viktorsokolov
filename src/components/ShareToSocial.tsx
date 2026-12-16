@@ -133,7 +133,7 @@ export default function ShareToSocialLink({ title }: { title: string }) {
         <div className="relative inline-block">
             <button
                 onClick={toggleModal}
-                className="flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 text-[1.6rem] font-medium text-[rgb(var(--color-link))] shadow-none transition-colors outline-none hover:text-[rgb(var(--color-secondary))]"
+                className="flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 text-[1.6rem] font-medium text-[rgb(var(--color-text-primary))] shadow-none transition-colors outline-none hover:text-[rgb(var(--color-secondary))]"
                 aria-label="Share"
             >
                 <FaShareNodes className="text-[2rem]" />

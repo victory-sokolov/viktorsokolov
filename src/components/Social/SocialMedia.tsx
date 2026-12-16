@@ -71,7 +71,7 @@ export const GithubLink = ({ slug }: { slug: string }) => (
         target="_blank"
         rel="noopener noreferrer"
     >
-        <div className="flex items-center justify-center text-[rgb(var(--color-link))] hover:text-[rgb(var(--color-secondary))]">
+        <div className="flex items-center justify-center gap-2 text-[rgb(var(--color-text-primary))] hover:text-[rgb(var(--color-secondary))]">
             <FaGithub />
             <span>Edit this post</span>
         </div>
@@ -85,7 +85,7 @@ export const DevToLink = () => (
         target="_blank"
         rel="noopener noreferrer"
     >
-        <div className="flex items-center justify-center text-[rgb(var(--color-link))] hover:text-[rgb(var(--color-secondary))]">
+        <div className="flex items-center justify-center gap-2 text-[rgb(var(--color-text-primary))] hover:text-[rgb(var(--color-secondary))]">
             <FaDev size={18} />
             <span>Read on DevTo</span>
         </div>
