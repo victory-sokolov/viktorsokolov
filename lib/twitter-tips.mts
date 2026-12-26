@@ -2,9 +2,10 @@ import { Buffer } from "node:buffer";
 import fs from "node:fs";
 import process from "node:process";
 
-import axios from "axios";
 import { fileTypeFromBuffer } from "file-type";
 import { TwitterApi } from "twitter-api-v2";
+
+import { fetchResponse } from "./fetch-response";
 
 const TIPS_DIR = "content/tips";
 const REGEX = {
@@ -66,11 +67,11 @@ export default async function getTweets(username: string) {
 
 async function downloadTweetImage(url: string, slug: string) {
     console.info(`Downloading image ${url}...`);
-    const response = await axios.get(url, { responseType: "arraybuffer" });
-    const buffer = Buffer.from(response.data, "binary");
+    const response = await fetchResponse(url);
+    const buffer = Buffer.from(await response.arrayBuffer());
     const fileType = await fileTypeFromBuffer(buffer);
     const outputFileName = `${TIPS_DIR}/${slug}/${slug}.${fileType?.ext}`;
-    fs.createWriteStream(outputFileName).write(buffer);
+    await fs.promises.writeFile(outputFileName, buffer);
 }
 
 async function renderTips() {
