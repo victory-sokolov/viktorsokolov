@@ -1,9 +1,10 @@
 import fs from "node:fs";
 
-import axios from "axios";
 import { parseStringPromise } from "xml2js";
 
 import { config } from "@/common/appconfig";
+
+import { fetchResponse } from "./fetch-response";
 
 const FEED_URL = `${config.siteUrl}/rss.xml`;
 const TEMPLATE: Array<{ open: string; close: string; type: ContentType }> = [
@@ -66,8 +67,8 @@ const toMarkDownLinks = (links: FeedItem[]) => {
 };
 
 const fetchLatestContent = async () => {
-    const articles = await axios.get(FEED_URL);
-    const articlesText = await articles.data;
+    const response = await fetchResponse(FEED_URL);
+    const articlesText = await response.text();
     const articlesJSON: unknown = await parseStringPromise(articlesText);
     const items = extractFeedItems(articlesJSON);
     const posts = items.filter(item => !item.link.includes("/tips/"));
