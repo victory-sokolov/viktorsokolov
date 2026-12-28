@@ -40,7 +40,6 @@
         "@vercel/analytics": "^2.0.1",
         "@vercel/speed-insights": "^2.1.1",
         "@vsokolov/utils": "1.6.0",
-        "axios": "^1.22.0",
         "file-type": "^22.3.0",
         "gray-matter": "^4.0.3",
         "next": "^16.5.1",
