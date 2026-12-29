@@ -37,12 +37,7 @@ export const metadata: Metadata = {
             },
         ],
     },
-    alternates: {
-        ...buildCanonicalAlternates(),
-        types: {
-            "application/rss+xml": `${config.siteUrl}/rss`,
-        },
-    },
+    alternates: buildCanonicalAlternates(),
     generator: `${config.author} uses NextJs!`,
     openGraph: {
         type: "website",

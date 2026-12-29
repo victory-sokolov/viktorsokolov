@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
 
     return {
         title: `Posts tagged #${tagLabel}`,
-        description: `Browse all blog posts tagged with #${tagLabel}.`,
+        description: `Explore Viktor Sokolov’s software engineering articles and practical development tips tagged #${tagLabel}.`,
         alternates: buildCanonicalAlternates(`/blog/tag/${resolvedParams.tag}`),
     };
 }

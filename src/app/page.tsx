@@ -6,6 +6,7 @@ import { getRecentPosts } from "@/common/posts";
 import GitHubContributions from "@/components/GitHubContributions";
 import Hero from "@/components/Hero";
 import { PostItem } from "@/components/Post/PostItem";
+import { JsonLd } from "@/components/Seo/JsonLd";
 import type { PostFrontmatter } from "@/types/Post";
 
 export const metadata: Metadata = {
@@ -18,6 +19,28 @@ export default async function Main() {
 
     return (
         <>
+            <JsonLd
+                id="profile-jsonld"
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "ProfilePage",
+                    url: config.siteUrl,
+                    name: config.title,
+                    mainEntity: {
+                        "@type": "Person",
+                        "@id": `${config.siteUrl}/#person`,
+                        name: config.author,
+                        url: config.siteUrl,
+                        jobTitle: "Software Engineer",
+                        sameAs: [
+                            config.social.github,
+                            config.social.linkedin,
+                            config.social.twitter,
+                            config.social.devto,
+                        ],
+                    },
+                }}
+            />
             <Hero />
             <GitHubContributions />
             <div className="max-sm:text-center">

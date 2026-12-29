@@ -75,3 +75,23 @@ export const parseTags = (tags?: string | string[]): string[] => {
 };
 
 export const tagToSlug = (tag: string): string => slugify(normalizeTag(tag));
+
+const toIso = (value: unknown): string | undefined => {
+    if (typeof value !== "string" && !(value instanceof Date)) return undefined;
+    const parsed = new Date(value);
+    return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+};
+
+/** Use explicit content dates, never build timestamps or filesystem mtimes. */
+export function getContentDates(
+    date: unknown,
+    updatedAt: unknown,
+): {
+    publishedAt?: string;
+    lastModified?: string;
+} {
+    const publishedAt = toIso(date);
+    const updated = toIso(updatedAt);
+    const lastModified = updated && (!publishedAt || updated >= publishedAt) ? updated : undefined;
+    return { publishedAt, lastModified };
+}

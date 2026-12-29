@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
@@ -8,6 +7,7 @@ import matter from "gray-matter";
 import type { TipFrontmatter } from "@/types/Post";
 
 import {
+    getContentDates,
     getPostData,
     isTipFrontmatter,
     parseTags,
@@ -31,7 +31,6 @@ export const getAllTips = async (): Promise<TipFrontmatter[]> => {
             throw new Error(`Invalid frontmatter in ${filePath}`);
         }
         const imgPath = data.featureImage ? `/tips/${slug}/${data.featureImage}` : undefined;
-        const lastModified = fs.statSync(filePath).mtime.toString();
         const tags = parseTags(data.tags);
 
         return Object.assign({}, data, {
@@ -39,7 +38,7 @@ export const getAllTips = async (): Promise<TipFrontmatter[]> => {
             content: file.content,
             date: toLongDate(data.date),
             featureImage: imgPath,
-            lastModified,
+            ...getContentDates(data.date, file.data.updatedAt),
         });
     });
     const allTips = await Promise.all(tips);

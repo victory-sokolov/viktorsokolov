@@ -42,8 +42,6 @@ export default async function TipPage({ params }: { params: Promise<PageParams> 
         previousPost,
     } = post;
 
-    const date = frontmatter.date;
-
     return (
         <article className="relative mx-auto mt-[2rem] leading-8 max-sm:relative max-sm:bottom-0 max-sm:max-w-full max-sm:bg-none max-sm:p-0 max-sm:shadow-none">
             <JsonLd
@@ -56,7 +54,7 @@ export default async function TipPage({ params }: { params: Promise<PageParams> 
                         name: config.author,
                     },
                     dateModified: frontmatter.lastModified,
-                    datePublished: date,
+                    datePublished: frontmatter.publishedAt,
                     description: frontmatter.description,
                     headline: frontmatter.title,
                     url: buildCanonicalUrl(`/tips/${frontmatter.slug}`),
