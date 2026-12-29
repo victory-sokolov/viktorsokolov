@@ -56,7 +56,13 @@ export const Code: React.FC<{ children: CodeBlockElement }> = ({ children }) => 
                                 )}
                             </button>
                         </div>
-                        <pre style={style} aria-label={`${language} code example`}>
+                        <pre
+                            style={style}
+                            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Scrollable code must be keyboard accessible.
+                            tabIndex={0}
+                            aria-label={`${language} code example`}
+                            className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--color-secondary))]"
+                        >
                             <code className={className}>
                                 {lines.map(({ id, line, lineNumber, tokens: lineTokens }) => (
                                     <div key={id} {...getLineProps({ line })} className="table-row">
