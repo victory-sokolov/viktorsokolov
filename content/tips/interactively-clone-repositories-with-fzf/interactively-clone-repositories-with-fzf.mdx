@@ -3,11 +3,10 @@ title: Clone repositories interactively with FZF
 description: Interactively search and clone GitHub repositories using FZF, with support for multi-selection and filtering
 slug: interactively-clone-repositories-with-fzf
 date: 2026-01-18
-featureImage: clone-repos-with-fzf.gif
+updatedAt: 2026-12-29
+featureImage: clone-repos-interactively.webp
 tags: bash, fzf, github
 ---
-
-# Clone repositories interactively with FZF
 
 When I got a new MacBook, I needed to clone several public and private repositories. Cloning them one by one was tedious, so I wrote this script using the GitHub CLI and fzf.
 
@@ -21,7 +20,7 @@ brew install gh fzf jq
 
 ## How it works
 
-<img src="/tips/interactively-clone-repositories-with-fzf/clone-repos-interactively.gif" alt="Clone repositories interactively with FZF" width={800} height={450} />
+<img src="/tips/interactively-clone-repositories-with-fzf/clone-repos-interactively.webp" alt="Clone repositories interactively with FZF" width={800} height={450} />
 
 
 The script fetches your GitHub repositories, excludes archived repositories and forks, and displays the results in a searchable fzf interface. Press Tab to select multiple repositories and Enter to clone them.

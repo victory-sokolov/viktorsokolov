@@ -6,7 +6,8 @@ import { MdxRemote } from "@/components/Mdx";
 
 export const metadata: Metadata = {
     title: "Uses",
-    description: "Tech I'm currently using for coding.",
+    description:
+        "Explore Viktor Sokolov’s development setup, including his editor, terminal tools, browser extensions, and everyday equipment.",
     alternates: buildCanonicalAlternates("/uses"),
 };
 

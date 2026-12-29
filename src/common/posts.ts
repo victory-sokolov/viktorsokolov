@@ -9,6 +9,7 @@ import { calculateReadTime } from "@/common/readTime";
 import type { PostFrontmatter } from "@/types/Post";
 
 import {
+    getContentDates,
     getPostData,
     isPostFrontmatter,
     parseTags,
@@ -33,17 +34,19 @@ export const getAllPosts = async (): Promise<PostFrontmatter[]> => {
         }
         const slug = slugify(postSlug);
         const imgPath = post.featureImage ? `/posts/${slug}/${post.featureImage}` : undefined;
-        const lastModified = fs.statSync(filePath).mtime.toString();
         const tags = parseTags(post.tags);
 
         if (post.published) {
+            const { publishedAt, lastModified } = getContentDates(post.date, file.data.updatedAt);
             return {
                 title: post.title,
+                seoTitle: typeof post.seoTitle === "string" ? post.seoTitle : undefined,
                 description: post.description,
                 tags,
                 published: post.published,
                 content: file.content,
                 date: toLongDate(post.date),
+                publishedAt,
                 lastModified,
                 slug,
                 excerpt: `${file.content.substring(0, 150)}...`,

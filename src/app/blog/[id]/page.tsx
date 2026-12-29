@@ -65,7 +65,7 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
                         name: config.author,
                     },
                     dateModified: frontmatter.lastModified,
-                    datePublished: date,
+                    datePublished: frontmatter.publishedAt,
                     description: frontmatter.description,
                     headline: title,
                     url: buildCanonicalUrl(`/blog/${frontmatter.slug}`),

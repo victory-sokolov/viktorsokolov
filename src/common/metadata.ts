@@ -18,6 +18,7 @@ export function buildCanonicalUrl(pathname = ""): string {
 export function buildCanonicalAlternates(pathname = ""): Metadata["alternates"] {
     return {
         canonical: buildCanonicalUrl(pathname),
+        types: { "application/rss+xml": buildCanonicalUrl("/rss.xml") },
     };
 }
 
@@ -38,7 +39,7 @@ export async function generatePostMetadata(
         currentPost: { frontmatter },
     } = post;
 
-    const title = frontmatter.title;
+    const title = frontmatter.seoTitle ?? frontmatter.title;
     const description = frontmatter.description;
     const slug = frontmatter.slug;
     const ogImage = frontmatter.featureImage

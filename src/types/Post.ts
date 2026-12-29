@@ -7,11 +7,13 @@ type Prettify<T> = {
 type Content = {
     id?: string;
     title: string;
+    seoTitle?: string;
     content: string;
     description: string;
     date: string;
     slug: string;
     lastModified?: string;
+    publishedAt?: string;
     featureImage?: string;
 };
 

@@ -23,7 +23,7 @@ const ContentSecurityPolicy = `
     script-src 'self' 'unsafe-eval' 'unsafe-inline' cdn.vercel-insights.com vercel.live va.vercel-scripts.com utteranc.es;
     style-src 'self' 'unsafe-inline';
     frame-src *.substack.com utteranc.es;
-    frame-ancestors true;
+    frame-ancestors 'none';
     form-action 'self';
     font-src 'self' data:;
     base-uri 'self';
@@ -111,6 +111,11 @@ const config: NextConfig = {
     transpilePackages: ["next-mdx-remote"],
     async redirects() {
         return [
+            {
+                source: "/rss",
+                destination: "/rss.xml",
+                permanent: true,
+            },
             {
                 source: "/index",
                 destination: "/",

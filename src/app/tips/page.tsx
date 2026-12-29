@@ -6,8 +6,9 @@ import { PostItem } from "@/components/Post";
 import type { TipFrontmatter } from "@/types/Post";
 
 export const metadata: Metadata = {
-    title: "Developments tips",
-    description: "Developments tips and snippets.",
+    title: "Development tips",
+    description:
+        "Practical development tips and code snippets covering Python, Docker, shell scripting, fzf, and developer productivity.",
     alternates: buildCanonicalAlternates("/tips"),
 };
 

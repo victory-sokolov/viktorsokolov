@@ -70,7 +70,7 @@ describe("content route pages", () => {
             params: makeParams(blogSlug),
         });
 
-        expect(metadata?.title).toBe(blogPost.currentPost.frontmatter.title);
+        expect(metadata?.title).toBe(blogPost.currentPost.frontmatter.seoTitle);
         expect(metadata?.description).toBe(blogPost.currentPost.frontmatter.description);
         expect(metadata?.alternates?.canonical).toBe(`https://viktorsokolov.com/blog/${blogSlug}`);
         expect(metadata?.openGraph?.url).toBe(`https://viktorsokolov.com/blog/${blogSlug}`);
@@ -88,6 +88,8 @@ describe("content route pages", () => {
         expect(html).toContain(blogPost.currentPost.frontmatter.featureImage!);
         expect(jsonLdCalls).toHaveLength(1);
         expect(jsonLdCalls[0].data.url).toBe(`https://viktorsokolov.com/blog/${blogSlug}`);
+        expect(jsonLdCalls[0].data.datePublished).toBe("2022-12-10T00:00:00.000Z");
+        expect(jsonLdCalls[0].data.headline).toBe(blogPost.currentPost.frontmatter.title);
         expect(jsonLdCalls[0].data.image).toBe(
             `https://viktorsokolov.com${blogPost.currentPost.frontmatter.featureImage}`,
         );
