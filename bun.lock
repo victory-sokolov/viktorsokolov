@@ -45,7 +45,7 @@
         "oxfmt": "^0.82.0",
         "oxlint": "^1.98.0",
         "oxlint-tsgolint": "^7.0.2009",
-        "spellchecker-cli": "7.0.6",
+        "spellchecker-cli": "7.0.7",
         "stylelint": "18.2.0",
         "stylelint-config-standard": "41.1.0",
         "tsx": "^4.23.16",
@@ -2085,7 +2085,7 @@
 
     "speedline-core": ["speedline-core@1.4.3", "", { "dependencies": { "@types/node": "*", "image-ssim": "^0.2.0", "jpeg-js": "^0.4.1" } }, "sha512-DI7/OuAUD+GMpR6dmu8lliO2Wg5zfeh+/xsdyJZCzd8o5JgFUjCeLsBDuZjIQJdwXS3J0L/uZYrELKYqx+PXog=="],
 
-    "spellchecker-cli": ["spellchecker-cli@7.0.6", "", { "dependencies": { "chalk": "^5.6.2", "command-line-args": "^6.0.1", "command-line-usage": "^7.0.4", "dictionary-en": "^4.0.0", "dictionary-en-au": "^3.0.0", "dictionary-en-ca": "^3.0.0", "dictionary-en-gb": "^3.0.0", "dictionary-en-za": "^3.0.0", "dictionary-vi": "^3.0.0", "fs-extra": "^11.3.4", "globby": "^16.1.1", "js-yaml": "^4.3.2", "jsonc": "^2.0.0", "junit-report-builder": "^5.1.1", "lodash": "^4.18.1", "pkg-dir": "^9.0.0", "rehype": "^13.0.2", "rehype-retext": "^5.0.1", "remark": "^15.0.1", "remark-frontmatter": "^5.0.0", "remark-retext": "^6.0.1", "retext": "^9.0.0", "retext-emoji": "^9.0.0", "retext-indefinite-article": "^5.0.0", "retext-repeated-words": "^5.0.0", "retext-spell": "^6.1.0", "retext-syntax-mentions": "^4.0.0", "retext-syntax-urls": "^4.0.0", "toml": "^5.0.1", "unist-util-visit": "^5.1.0", "vfile": "^6.0.3", "vfile-reporter": "^8.1.1" }, "bin": { "spellchecker": "build/index.js" } }, "sha512-nAI1DUtN93TIEo0aq++/m+8Cs2qwNTYcKmNAqRJNOaHNUd1XMaYSNEZxptyQ/MZ8VWTSLQvjvNz61l1+fR5u7Q=="],
+    "spellchecker-cli": ["spellchecker-cli@7.0.7", "", { "dependencies": { "chalk": "^5.6.2", "command-line-args": "^6.0.1", "command-line-usage": "^7.0.4", "dictionary-en": "^4.0.0", "dictionary-en-au": "^3.0.0", "dictionary-en-ca": "^3.0.0", "dictionary-en-gb": "^3.0.0", "dictionary-en-za": "^3.0.0", "dictionary-vi": "^3.0.0", "fs-extra": "^11.3.4", "globby": "^16.1.1", "js-yaml": "^4.3.2", "jsonc": "^2.0.0", "junit-report-builder": "^5.1.1", "lodash": "^4.18.1", "pkg-dir": "^9.0.0", "rehype": "^13.0.2", "rehype-retext": "^5.0.1", "remark": "^15.0.1", "remark-frontmatter": "^5.0.0", "remark-retext": "^6.0.1", "retext": "^9.0.0", "retext-emoji": "^9.0.0", "retext-indefinite-article": "^5.0.0", "retext-repeated-words": "^5.0.0", "retext-spell": "^6.1.0", "retext-syntax-mentions": "^4.0.0", "retext-syntax-urls": "^4.0.0", "toml": "^5.0.1", "unist-util-visit": "^5.1.0", "vfile": "^6.0.3", "vfile-reporter": "^8.1.1" }, "bin": { "spellchecker": "build/index.js" } }, "sha512-VIAOfjS7nyxpsE9nVbhhguWmFtybAj5+3oTSGUo4IV4hNJnnHcAbVTNlpoYF/kLL1fiVk6Cx3RyMUDzs2T+F8w=="],
 
     "sprintf-js": ["sprintf-js@1.0.3", "", {}, "sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g=="],
 
