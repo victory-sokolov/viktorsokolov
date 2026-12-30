@@ -36,7 +36,7 @@
         "@types/node": "^26.6.12",
         "@types/react": "^19.3.3",
         "@types/xml2js": "^0.4.14",
-        "commitizen": "^6.0.2",
+        "commitizen": "^6.1.0",
         "feed": "^6.0.0",
         "husky": "^9.1.7",
         "knip": "^6.56.0",
@@ -1011,7 +1011,7 @@
 
     "commander": ["commander@7.2.0", "", {}, "sha512-QrWXB+ZQSVPmIWIhtEO9H+gwHaMGYiF5ChvoJ+K9ZGHG/sVsa6yiesAD1GC/x46sET00Xlwo1u49RVVVzvcSkw=="],
 
-    "commitizen": ["commitizen@6.0.2", "", { "dependencies": { "@commitizen/config": "1.0.1", "cachedir": "2.4.0", "dedent": "1.7.2", "detect-indent": "7.0.2", "inquirer": "8.2.7", "minimist": "1.2.8" }, "bin": { "cz": "bin/git-cz", "git-cz": "bin/git-cz", "commitizen": "bin/commitizen" } }, "sha512-Xw4ypqBXsNutHbjok34YoNA3hYMBC14O6G0XSpa5xOJ7j4ur220mPPug3qv7y/Rqma8V1Ixa0aEFQFvzk/5IDQ=="],
+    "commitizen": ["commitizen@6.1.0", "", { "dependencies": { "@commitizen/config": "1.0.1", "cachedir": "2.4.0", "dedent": "1.7.2", "detect-indent": "7.0.2", "inquirer": "8.2.7", "minimist": "1.2.8" }, "bin": { "cz": "bin/git-cz", "git-cz": "bin/git-cz", "commitizen": "bin/commitizen" } }, "sha512-QFw5hoAemzspQ/yI5hu+oSvMaMYU/CcVN2dMMxX/RRPDNJmnSnnsvuzmtHtDP8mLHGQwNoYYrNjGd3fvWor0og=="],
 
     "common-tags": ["common-tags@1.8.2", "", {}, "sha512-gk/Z852D2Wtb//0I+kRFNKKE9dIIVirjoqPoA1wJU+XePVXZfGeBpk45+A1rKO4Q43prqWBNY/MiIeRLbPWUaA=="],
 
