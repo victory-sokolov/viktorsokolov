@@ -1,6 +1,5 @@
 {
     "name": "victory-sokolov-blog",
-    "packageManager": "bun@1.5.0",
     "version": "1.0.0",
     "private": true,
     "license": "MIT",
@@ -98,5 +97,6 @@
         "node": ">=24.0.0",
         "npm": "please use bun",
         "yarn": "please use bun"
-    }
+    },
+    "packageManager": "bun@1.5.0"
 }

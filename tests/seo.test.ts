@@ -39,6 +39,7 @@ describe("SEO metadata", () => {
             }
         }
         expect(routes.find(route => route.url.endsWith("/about"))?.lastModified).toBeUndefined();
+        expect(routes).toContainEqual({ url: "https://viktorsokolov.com/projects" });
     });
 
     it("keeps duplicate article headings out of FZF clone content", async () => {

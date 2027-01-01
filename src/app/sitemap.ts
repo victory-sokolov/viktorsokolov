@@ -26,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: config.siteUrl },
         { url: `${config.siteUrl}/tips`, lastModified: latestContentDate(allTips) },
         { url: `${config.siteUrl}/blog`, lastModified: latestContentDate(allPosts) },
+        { url: `${config.siteUrl}/projects` },
         { url: `${config.siteUrl}/about` },
         { url: `${config.siteUrl}/uses` },
     ];

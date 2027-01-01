@@ -21,6 +21,7 @@ interface NavLink {
 const navLinks: NavLink[] = [
     { href: "/", label: "Home" },
     { href: "/blog", label: "Blog" },
+    { href: "/projects", label: "Projects" },
     { href: "/about", label: "About", prefetch: false },
     { href: "/uses", label: "Uses", prefetch: false },
     { href: "/tips", label: "Tips" },
@@ -49,7 +50,7 @@ export const Nav: React.FC<Props> = ({ isSticky }) => {
                             type="button"
                             onClick={toggleMenu}
                             aria-expanded={isOpen}
-                            className="hover-bg relative inline-flex items-center justify-center rounded-md p-2 text-[rgb(var(--color-text-primary))] focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-500 sm:hidden"
+                            className="hover-bg relative inline-flex items-center justify-center rounded-md p-2 text-[rgb(var(--color-text-primary))] focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-500 md:hidden"
                         >
                             <span className="absolute -inset-0.5"></span>
                             <span className="sr-only">Open main menu</span>
@@ -86,7 +87,7 @@ export const Nav: React.FC<Props> = ({ isSticky }) => {
                         </button>
 
                         {/* Desktop Navigation */}
-                        <div className="hidden items-center sm:flex">
+                        <div className="hidden items-center md:flex">
                             <Suspense fallback={desktopLinksFallback}>
                                 <ActiveDesktopLinks />
                             </Suspense>
@@ -140,7 +141,7 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
     const pathname = usePathname();
 
     return (
-        <div className="sm:hidden">
+        <div className="md:hidden">
             <div className="flex flex-col items-center space-y-1 px-2 pt-2 pb-3">
                 {navLinks.map(({ href, label, prefetch }) => (
                     <Link
